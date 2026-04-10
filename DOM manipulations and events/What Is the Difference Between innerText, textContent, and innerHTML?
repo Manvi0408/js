@@ -1,0 +1,40 @@
+Questions
+
+Which of the following properties returns the visible text content of an HTML element, excluding any hidden text or text within hidden elements?
+
+
+innerHTML
+
+textContent
+
+innerText
+Correct!
+
+
+All of the above.
+
+Which of the following properties can be used to dynamically inject new HTML content into an element?
+
+
+innerHTML
+Correct!
+
+
+textContent
+
+innerText
+
+None of the above.
+
+Which of the following properties returns the plain text content of an element, including all text within child elements, regardless of whether it is visible or hidden?
+
+
+innerHTML
+
+textContent
+Correct!
+
+
+innerText
+
+All of the above.
