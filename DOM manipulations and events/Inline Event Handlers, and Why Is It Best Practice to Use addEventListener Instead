@@ -1,0 +1,48 @@
+⚡ Inline Event Handlers
+👉 What are Inline Event Handlers?
+Special HTML attributes used to run JavaScript when an event occurs
+📌 Example 1
+<button onclick="alert('Hello World!')">Show alert</button>
+
+✔ Runs JS directly inside HTML
+
+📌 Example 2 (Calling Function)
+<script>
+  function changeBgColor() {
+    document.body.style.backgroundColor = "lightblue";
+  }
+</script>
+
+<button onclick="changeBgColor()">Change background</button>
+❌ Why Inline Handlers Are NOT Recommended
+🚫 1. Mixes HTML + JavaScript
+<button onclick="doSomething()">Click</button>
+
+👉 Bad practice (hard to maintain)
+
+🚫 2. Only ONE Handler
+You can’t attach multiple events easily
+🚫 3. Poor Readability
+Code becomes messy in large projects
+🚫 4. Not Scalable
+Hard to debug and manage
+✅ Why Use addEventListener()
+✔️ 1. Separation of Concerns
+button.addEventListener("click", handleClick);
+
+👉 HTML clean, JS separate
+
+✔️ 2. Multiple Event Listeners
+btn.addEventListener("click", fn1);
+btn.addEventListener("click", fn2);
+✔️ 3. Cleaner & Maintainable Code
+Better for large apps (React, etc.)
+✔️ 4. More Powerful
+Works with event object
+Supports advanced features
+🧠 Quick Comparison
+Feature	Inline Handler	addEventListener
+Code Separation	❌ No	✅ Yes
+Multiple Events	❌ No	✅ Yes
+Maintainability	❌ Poor	✅ Good
+Modern Usage	❌ Avoid	✅ Recommended
