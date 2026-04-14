@@ -1,0 +1,50 @@
+DOMContentLoaded Event
+👉 What is DOMContentLoaded?
+Fired when:
+✅ HTML is fully loaded
+✅ DOM is parsed and ready
+
+❌ Does NOT wait for:
+
+Images
+CSS
+External resources
+🧠 Basic Syntax
+document.addEventListener("DOMContentLoaded", () => {
+  console.log("DOM is loaded");
+});
+
+✔ Runs as soon as DOM is ready
+
+🔥 DOMContentLoaded vs load (VERY IMPORTANT)
+Feature	DOMContentLoaded	load
+Waits for HTML	✅ Yes	✅ Yes
+Waits for images	❌ No	✅ Yes
+Waits for CSS	❌ No	✅ Yes
+Speed	⚡ Fast	🐢 Slower
+🎯 Key Idea
+
+👉 DOMContentLoaded = DOM ready
+👉 load = Everything ready
+
+📌 Example (Image Change)
+function changeImg() {
+  const img = document.getElementById("example-img");
+  img.src = "new-image.jpg";
+  img.alt = "Updated";
+}
+✅ Safe Execution Pattern (IMPORTANT)
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", changeImg);
+} else {
+  changeImg();
+}
+🧠 Why This Matters
+Prevents errors like:
+❌ accessing elements before they exist
+Ensures DOM is ready before manipulation
+🚀 Real Use Cases
+Initialize UI components
+Attach event listeners
+Modify DOM safely
+Load dynamic content
