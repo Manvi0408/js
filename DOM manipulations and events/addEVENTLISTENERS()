@@ -1,0 +1,82 @@
+👉 What is addEventListener()?
+A method used to listen for events on an element
+Executes a function when the event occurs
+🧠 Syntax
+element.addEventListener("event", listener);
+📌 Parameters:
+event → type of event ("click", "input", etc.)
+listener → function to run when event happens
+🎯 Basic Example (Click Event)
+const btn = document.getElementById("btn");
+
+btn.addEventListener("click", () => {
+  alert("You clicked the button");
+});
+
+✔ Runs every time button is clicked
+
+🔁 Using Function Reference (Best Practice)
+function handleClick() {
+  console.log("Clicked!");
+}
+
+btn.addEventListener("click", handleClick);
+
+💡 Cleaner & reusable
+
+⌨️ Input Event Example
+const input = document.getElementById("input");
+
+input.addEventListener("input", () => {
+  console.log(input.value);
+});
+
+✔ Triggers whenever user types
+
+🔥 Common Events
+Event	Description
+click	Mouse click
+input	Input field change
+keydown	Key pressed
+keyup	Key released
+submit	Form submit
+mouseover	Mouse enters
+mouseout	Mouse leaves
+🧠 Key Concepts
+1. Event Listener = Function
+Can be:
+Arrow function ✅
+Normal function ✅
+2. Event Object (Important)
+btn.addEventListener("click", (e) => {
+  console.log(e.type);   // click
+});
+3. Multiple Listeners Allowed
+btn.addEventListener("click", fn1);
+btn.addEventListener("click", fn2);
+
+✔ Both will run
+
+4. Separation of Concerns
+HTML → structure
+JS → behavior
+
+✔ Better than inline onclick
+
+⚠️ Important Notes
+Case-sensitive events ("click" ✅ not "Click")
+Works on:
+Elements
+document
+window
+🚀 Advanced (Rare but Asked)
+EventListener Object
+const obj = {
+  handleEvent(e) {
+    console.log("Handled:", e.type);
+  }
+};
+
+btn.addEventListener("click", obj);
+
+✔ Uses handleEvent() method
