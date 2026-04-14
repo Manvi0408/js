@@ -1,0 +1,83 @@
+♿ JavaScript & Accessibility (ARIA Basics)
+
+👉 ARIA = Accessible Rich Internet Applications
+👉 Helps screen readers understand dynamic UI
+
+🎯 1. Why Accessibility Matters
+Makes websites usable for:
+👁️ visually impaired users
+⌨️ keyboard-only users
+Required for real-world apps + interviews
+🧠 2. Key ARIA Attributes
+🔽 aria-expanded
+👉 What?
+Indicates if something is expanded or collapsed
+📌 Example (Dropdown)
+<button aria-expanded="false">Menu</button>
+btn.addEventListener("click", () => {
+  const expanded = btn.getAttribute("aria-expanded") === "true";
+  btn.setAttribute("aria-expanded", !expanded);
+});
+🎯 Use Cases:
+Dropdown menus
+Accordions
+📢 aria-live
+👉 What?
+Announces dynamic content changes to screen readers
+📌 Example
+<div aria-live="polite" id="status"></div>
+status.textContent = "Message sent!";
+🧠 Values:
+Value	Meaning
+polite	Waits before announcing
+assertive	Announces immediately
+🎛️ aria-controls
+👉 What?
+Links a control to another element it controls
+📌 Example
+<button aria-controls="menu">Open Menu</button>
+<nav id="menu"></nav>
+🎯 3. Common ARIA States
+✅ aria-hidden
+<div aria-hidden="true"></div>
+
+✔ Hides from screen readers
+
+✅ aria-disabled
+<button aria-disabled="true">Submit</button>
+
+✔ Indicates disabled state
+
+✅ aria-selected
+<div aria-selected="true"></div>
+
+✔ Used in tabs, lists
+
+✅ aria-checked
+<div aria-checked="true"></div>
+
+✔ Custom checkbox
+
+⚡ 4. Best Practices
+✅ Always Prefer Native HTML
+Use:
+<button> instead of div
+<input> instead of custom
+✅ Sync UI + ARIA
+element.setAttribute("aria-expanded", "true");
+
+✔ Keep ARIA updated with UI state
+
+❌ Avoid Overusing ARIA
+
+👉 “No ARIA is better than bad ARIA”
+
+🎯 Interview Points
+ARIA improves accessibility, not functionality
+Used for dynamic content (JS-heavy apps)
+Important in React / frontend roles
+🚀 Quick Revision Trick
+
+👉 ARIA = Accessibility layer ♿
+👉 expanded = open/close 🔽
+👉 live = announce 📢
