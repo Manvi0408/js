@@ -1,0 +1,74 @@
+👉 What is setAttribute()?
+A DOM method used to:
+✅ Add a new attribute
+✏️ Update an existing attribute
+🧠 Syntax
+element.setAttribute(attribute, value);
+📌 Example 1: Add Attribute
+
+HTML:
+
+<p id="para">I am a paragraph</p>
+
+JS:
+
+const para = document.getElementById("para");
+para.setAttribute("class", "my-class");
+
+console.log(para.outerHTML);
+
+✔ Output:
+
+<p id="para" class="my-class">I am a paragraph</p>
+📌 Example 2: Update Attribute
+
+HTML:
+
+<div class="my-class"></div>
+
+JS:
+
+const divEl = document.querySelector(".my-class");
+divEl.setAttribute("class", "example");
+
+console.log(divEl.outerHTML);
+
+✔ Output:
+
+<div class="example"></div>
+🔥 Common Use Cases
+🖼️ 1. Image Gallery
+img.setAttribute("src", "new-image.jpg");
+📝 2. Form Validation
+input.setAttribute("required", "");
+input.setAttribute("minlength", "8");
+🎨 3. Dynamic Styling
+div.setAttribute("class", "active");
+⚠️ Important Points
+If attribute exists → updates it
+If attribute doesn't exist → creates it
+Works for:
+class, id, src, href, etc.
+🔄 Alternatives (Important for Interviews)
+element.id = "newId";              // direct
+element.className = "my-class";   // class
+element.src = "img.png";          // specific attributes
+
+💡 setAttribute() is generic, alternatives are faster & cleaner
+
+🎯 MCQ Answers
+1. What does setAttribute() do?
+
+✅ Adds a new attribute or updates an existing one
+
+2. How to update attribute?
+
+✅ Use getElementById()/querySelector() + setAttribute()
+
+3. Real-world use?
+
+✅ Update the src of an image when user clicks thumbnail
+
+🚀 Quick Revision Trick
+
+👉 setAttribute = Add + Update
