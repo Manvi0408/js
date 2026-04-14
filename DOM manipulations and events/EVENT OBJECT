@@ -1,0 +1,72 @@
+👉 What is an Event Object?
+The Event object is a data object (payload) created automatically when an event occurs.
+It is passed to event handlers when a user interacts with a webpage.
+🎯 Examples of Events
+🖱️ click
+⌨️ keydown
+📥 submit
+📱 touch / shake
+🧠 Basic Usage
+element.addEventListener("click", function(event) {
+  console.log(event);
+});
+
+💡 event is the Event object
+
+🔑 Important Properties
+1. event.type
+Tells which event occurred
+console.log(event.type);
+
+✔ Example:
+
+"click"
+"keydown"
+2. event.target
+Refers to the element that triggered the event
+console.log(event.target);
+
+✔ Example:
+
+Button clicked → returns that button
+Input typed → returns input field
+⚙️ Important Methods
+1. event.preventDefault()
+Stops default browser behavior
+📌 Example: Form Submit
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+});
+
+💡 Prevents page reload / POST request
+
+2. event.stopPropagation()
+Stops event from bubbling up to parent elements
+child.addEventListener("click", function(e) {
+  e.stopPropagation();
+});
+🌊 Event Flow (Important Concept)
+
+👉 By default:
+
+Child → Parent → Document
+
+This is called Event Bubbling
+
+🔍 Special Event Properties (Examples)
+Keyboard events → event.key
+Mouse events → event.clientX, event.clientY
+Form events → event.target.value
+🧠 Quick Summary Table
+Property/Method	Purpose
+event.type	Type of event
+event.target	Element that triggered event
+preventDefault()	Stop default action
+stopPropagation()	Stop bubbling
+🎯 Interview Points
+Event object is auto-passed to handlers
+Used to control behavior + access data
+Essential for interactive web apps
+🚀 Quick Revision Trick
+
+👉 Event = Action + Data
