@@ -1,0 +1,57 @@
+🪟 Dialog Element in JavaScript
+👉 What is a <dialog>?
+A built-in HTML element used to create popups/modals
+Used for:
+Forms
+Alerts
+Confirmations
+⚡ Modal vs Non-Modal
+Type	Behavior
+Modal	🚫 Blocks interaction with page
+Non-modal	✅ Allows interaction
+🧠 Key Difference
+
+👉 Modal = focus required
+👉 Non-modal = optional interaction
+
+🚀 Opening Dialog
+✅ 1. showModal() (Modal)
+dialog.showModal();
+
+✔ Blocks background
+✔ Adds backdrop
+
+✅ 2. show() (Non-Modal)
+dialog.show();
+
+✔ Does NOT block background
+
+❌ Closing Dialog
+✅ close()
+dialog.close();
+
+✔ Closes dialog
+
+🎯 Full Example
+const dialog = document.getElementById("modal");
+const openBtn = document.getElementById("open-modal-btn");
+const closeBtn = document.getElementById("close-modal-btn");
+
+openBtn.addEventListener("click", () => {
+  dialog.showModal(); // or show()
+});
+
+closeBtn.addEventListener("click", () => {
+  dialog.close();
+});
+🔥 How It Works
+Click "Open" → dialog appears
+Click "Close" → dialog disappears
+⚠️ Important Points
+Dialog is hidden by default
+Use showModal() for:
+Login forms
+Confirm actions
+Use show() for:
+Side panels
+Non-blocking info
