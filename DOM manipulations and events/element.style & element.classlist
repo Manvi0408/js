@@ -1,0 +1,52 @@
+🎨 Manipulating Styles in JavaScript
+👉 1. Element.style
+🔹 What it does:
+Used to directly change inline CSS styles
+🧠 Example
+const paraEl = document.getElementById("para");
+paraEl.style.color = "red";
+
+✔ Changes text color to red
+
+🔥 Common Properties
+element.style.backgroundColor = "yellow";
+element.style.fontSize = "20px";
+element.style.fontWeight = "bold";
+
+💡 Note:
+
+Use camelCase (backgroundColor, not background-color)
+⚠️ Important
+Only affects inline styles
+Overrides CSS styles
+🏷️ 2. Element.classList
+👉 What it does:
+Used to add/remove/toggle CSS classes
+✅ Add Class
+element.classList.add("highlight");
+✅ Add Multiple Classes
+element.classList.add("class1", "class2", "class3");
+❌ Remove Class
+element.classList.remove("highlight");
+🔁 Toggle Class (VERY IMPORTANT)
+element.classList.toggle("show");
+
+✔ Adds if not present
+✔ Removes if already present
+
+🎯 Real Example (Toggle Menu)
+const menu = document.getElementById("menu");
+const btn = document.getElementById("toggle-btn");
+
+btn.addEventListener("click", () => {
+  menu.classList.toggle("show");
+});
+🧠 How it Works
+First click → show added → menu visible
+Second click → show removed → menu hidden
+🔥 style vs classList (VERY IMPORTANT)
+Feature	style	classList
+Type	Inline CSS	CSS classes
+Best for	Quick changes	Clean & scalable UI
+Maintainability	❌ Poor	✅ Good
+Multiple styles	❌ Hard	✅ Easy
