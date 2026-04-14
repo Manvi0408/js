@@ -1,0 +1,77 @@
+🧠 DOM + BOM CHEAT SHEET
+🌐 DOM (Document Object Model)
+👉 What?
+Tree structure of HTML
+Lets JS read + change webpage
+🌳 Structure
+Document
+ └── html
+      ├── head
+      └── body
+🔍 Selecting Elements
+document.getElementById("id")          // single
+document.querySelector(".class")      // first match
+document.querySelectorAll("p")        // all matches
+document.getElementsByClassName("c")  // HTMLCollection
+✏️ Modifying Elements
+element.innerHTML = "Hello"
+element.textContent = "Hello"
+element.style.color = "red"
+element.setAttribute("id", "newId")
+➕ Creating & Deleting
+const el = document.createElement("div")
+document.body.appendChild(el)
+
+element.remove()
+🎯 Event Handling
+element.addEventListener("click", () => {
+  console.log("Clicked")
+})
+🌐 BOM (Browser Object Model)
+
+👉 Lets JS interact with browser
+
+🧭 Navigator (Browser Info)
+navigator.userAgent   // browser + OS
+navigator.language    // e.g. en-US
+🪟 Window (Global Object)
+window.innerWidth     // window size
+window.open()         // open new tab
+window.alert("Hi")    // popup
+
+💡 Shortcut:
+
+alert("Hi")  // same as window.alert
+📍 Location (URL Control)
+location.href         // full URL
+location.hostname     // domain
+location.pathname     // path
+
+location.reload()     // refresh
+location.href = "https://google.com" // redirect
+⏱️ Timing Functions
+setTimeout(() => {}, 1000)   // once
+setInterval(() => {}, 1000)  // repeat
+🔗 RELATIONSHIP (VERY IMPORTANT)
+Window
+ ├── Document (DOM)
+ ├── Navigator
+ ├── Location
+⚡ MOST ASKED INTERVIEW POINTS
+❓ DOM vs BOM
+DOM → Webpage content
+BOM → Browser features
+❓ querySelector vs getElementById
+querySelector → flexible (CSS selector)
+getElementById → fastest (id only)
+❓ innerHTML vs textContent
+innerHTML → parses HTML
+textContent → only text (safer ✅)
+🚀 QUICK REVISION (10 sec)
+
+👉 DOM = Page
+👉 BOM = Browser
+
+👉 document → content
+👉 window → container
+👉 navigator → info
