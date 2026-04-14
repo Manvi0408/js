@@ -1,0 +1,93 @@
+🧭 1. Navigator Interface
+🔹 What it does:
+Provides information about the browser & system
+🔹 Important Properties:
+✅ navigator.userAgent
+Returns a string with browser + OS info
+console.log(navigator.userAgent);
+
+💡 Example Output:
+
+Mozilla/5.0 ... Chrome/128.0.0.0 Safari/537.36
+✅ navigator.language
+Returns browser language
+console.log(navigator.language);
+
+💡 Example:
+
+en-US
+🎯 Use Cases:
+Show different UI for mobile/desktop
+Localization (language-based content)
+🪟 2. Window Interface
+🔹 What it does:
+Represents the browser window
+It is the global object in JavaScript
+
+💡 That’s why you can use things directly without writing window.
+
+🔹 Important Properties:
+✅ window.innerWidth
+Width of browser window
+console.log(window.innerWidth);
+✅ window.location
+Gives current URL info
+console.log(window.location);
+
+💡 Contains:
+
+protocol (https:)
+hostname
+pathname
+🔥 Shortcut:
+console.log(location); // same as window.location
+📄 3. Document Interface
+🔹 What it does:
+Represents the HTML DOM
+Used to:
+Select elements
+Modify content
+Create/delete elements
+🔹 Example:
+console.log(document.children);
+
+✔ Returns: HTMLCollection of child nodes
+
+🔗 Relationship (VERY IMPORTANT)
+
+👉 Think like this:
+
+Window
+ └── Document
+       └── HTML (DOM)
+
+👉 And:
+
+navigator → Browser info
+window → Browser tab
+document → Webpage content
+🧠 Quick Comparison Table
+Interface	Purpose	Example
+Navigator	Browser info	navigator.userAgent
+Window	Browser window	window.location
+Document	Webpage DOM	document.querySelector()
+🎯 MCQ Answers
+1. navigator.userAgent returns:
+
+✅ A string identifying the browser and operating system
+
+2. Property for current URL:
+
+✅ window.location
+
+3. Access Document without window:
+
+✅ document
+
+🚀 Quick Revision Trick
+
+👉 NWD Rule:
+
+Navigator → Info
+Window → Container
+Document → Content
