@@ -1,0 +1,47 @@
+⏱️ Timing Functions in JavaScript
+👉 1. setTimeout()
+🔹 What it does:
+Runs a function once after a delay
+🧠 Syntax
+setTimeout(functionToRun, delay);
+📌 Example
+setTimeout(() => {
+  console.log("Runs after 3 seconds");
+}, 3000);
+
+✔ Executes only once
+
+🛑 Stop setTimeout()
+let id = setTimeout(() => {
+  console.log("Will not run");
+}, 5000);
+
+clearTimeout(id);
+🔁 2. setInterval()
+🔹 What it does:
+Runs a function repeatedly after fixed intervals
+🧠 Syntax
+setInterval(functionToRun, delay);
+📌 Example
+setInterval(() => {
+  console.log("Runs every 2 seconds");
+}, 2000);
+
+✔ Keeps running again and again
+
+🛑 Stop setInterval()
+const intervalID = setInterval(() => {
+  console.log("Running...");
+}, 1000);
+
+setTimeout(() => {
+  clearInterval(intervalID);
+}, 5000);
+
+✔ Stops after 5 seconds
+
+⚡ Key Differences
+Feature	setTimeout	setInterval
+Runs	Once	Repeatedly
+Use case	Delay action	Repeat action
+Stop method	clearTimeout	clearInterval
