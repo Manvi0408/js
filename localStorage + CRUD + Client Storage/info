@@ -1,0 +1,106 @@
+🧠 1. What is CRUD?
+
+👉 CRUD = Create, Read, Update, Delete
+
+📌 Example (Todo App)
+Operation	Meaning
+Create	Add new task
+Read	Show tasks
+Update	Edit task
+Delete	Remove task
+💾 2. localStorage
+👉 What is it?
+Stores data in browser permanently (no expiry)
+Data stored as key-value (strings only)
+⚡ Common Methods
+localStorage.setItem("name", "Manvi"); // Create
+localStorage.getItem("name");          // Read
+localStorage.removeItem("name");       // Delete
+localStorage.clear();                  // Delete all
+🧠 Store Objects
+const user = { name: "Manvi" };
+
+localStorage.setItem("user", JSON.stringify(user));
+
+const data = JSON.parse(localStorage.getItem("user"));
+⏳ 3. sessionStorage
+👉 What is it?
+Same as localStorage
+❗ Clears when tab closes
+sessionStorage.setItem("token", "123");
+🍪 4. Cookies
+👉 What are Cookies?
+Small data stored in browser
+Sent with every HTTP request
+📌 Example
+document.cookie = "username=Manvi; expires=Fri, 31 Dec 2026";
+🎯 Use Cases
+Authentication
+Tracking
+⚡ 5. Cache API
+👉 What is it?
+Stores network responses (like images, API)
+Used in Service Workers
+📌 Example
+caches.open("my-cache").then(cache => {
+  cache.add("/index.html");
+});
+🧠 6. IndexedDB
+👉 What is it?
+Advanced browser database
+Stores large, structured data
+🎯 Features
+Async
+No size limit (almost)
+Stores objects directly
+⚠️ 7. Negative Patterns (IMPORTANT)
+❌ Don’t store:
+Passwords 🔐
+Sensitive data
+❌ Avoid:
+Large data in localStorage
+Blocking UI (sync operations)
+❌ Security Issues:
+XSS attacks → data leak
+🍪 8. Cookies with JS
+document.cookie = "theme=dark";
+
+✔ But usually handled by backend
+
+🚀 CRUD with localStorage Example
+// CREATE
+function addItem(item) {
+  const items = JSON.parse(localStorage.getItem("items")) || [];
+  items.push(item);
+  localStorage.setItem("items", JSON.stringify(items));
+}
+
+// READ
+function getItems() {
+  return JSON.parse(localStorage.getItem("items")) || [];
+}
+
+// UPDATE
+function updateItem(index, newItem) {
+  const items = getItems();
+  items[index] = newItem;
+  localStorage.setItem("items", JSON.stringify(items));
+}
+
+// DELETE
+function deleteItem(index) {
+  const items = getItems();
+  items.splice(index, 1);
+  localStorage.setItem("items", JSON.stringify(items));
+}
+🎯 Interview Points
+localStorage = persistent
+sessionStorage = per tab
+cookies = sent to server
+IndexedDB = large data
+Always use JSON.stringify / parse
+🧠 Quick Revision Trick
+
+👉 CRUD = C R U D 🔁
+👉 localStorage = permanent 💾
+👉 sessionStorage = temporary ⏳
