@@ -1,0 +1,91 @@
+🌐 What is DOM (Document Object Model)?
+The DOM (Document Object Model) is a tree-structured representation of an HTML document.
+It allows JavaScript to interact with HTML.
+💡 Key Idea:
+Every HTML element becomes a node in a tree.
+JavaScript can:
+✅ Add elements
+✏️ Modify elements
+❌ Delete elements
+🎯 Handle events (click, hover, etc.)
+🌳 DOM Structure (Tree Example)
+
+HTML:
+
+<html>
+  <head>
+    <title>DOM Example</title>
+  </head>
+  <body>
+    <h1>What is the DOM?</h1>
+    <h2>Let's learn about the DOM</h2>
+  </body>
+</html>
+
+Tree:
+
+Document
+ └── html
+      ├── head
+      │    └── title
+      └── body
+           ├── h1
+           └── h2
+🧠 Important Concepts
+Document → Root of DOM
+html → Root element
+head → Metadata (title, links, scripts)
+body → Visible content
+🔍 Accessing Elements in JavaScript
+1. getElementById()
+Selects element using id
+ID must be unique
+const el = document.getElementById("container");
+
+✔ Returns: Single element
+
+2. querySelector()
+Selects first matching element
+Uses CSS selectors
+// by tag
+document.querySelector("section");
+
+// by class
+document.querySelector(".highlight");
+
+// by id
+document.querySelector("#container");
+
+✔ Returns: First matching element
+
+3. Selecting Multiple Elements
+document.getElementsByClassName("className"); // HTMLCollection
+document.querySelectorAll(".className");      // NodeList
+
+✔ Returns: Multiple elements
+
+⚡ Key Differences
+Method	Selector Type	Returns
+getElementById	id only	Single element
+querySelector	CSS selector	First match
+querySelectorAll	CSS selector	All matches
+🎯 MCQ Answers (Important)
+1. What is DOM?
+
+✅ A tree-structured representation of an HTML document
+
+2. Access element by ID?
+
+✅ getElementById()
+
+3. Purpose of querySelector()?
+
+✅ To select an element based on a CSS selector
+
+🚀 Why DOM is Important
+Makes websites interactive
+Enables dynamic content updates
+Used in frameworks like:
+React
+Angular
+Vue
