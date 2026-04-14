@@ -1,0 +1,89 @@
+🔍 Regular Expressions (Regex)
+👉 What is Regex?
+A pattern used to match/search text
+Used for:
+Validation (email, password)
+Search & replace
+Parsing strings
+⚡ 1. Common Methods (JavaScript)
+✅ test() → returns true/false
+/hello/.test("hello world"); // true
+✅ match() → returns matches
+"hello".match(/l/); // ["l"]
+✅ replace()
+"hello".replace(/l/g, "x"); // "hexxo"
+✅ search()
+"hello".search(/l/); // index
+🔧 2. Regex Modifiers (Flags)
+Flag	Meaning
+g	global (all matches)
+i	case-insensitive
+m	multiline
+📌 Example
+/hello/gi
+🔁 3. Match & Replace All
+"abc abc".replace(/abc/g, "xyz");
+
+✔ Replaces ALL occurrences
+
+🔤 4. Character Classes
+✅ Basic
+Pattern	Meaning
+[abc]	a OR b OR c
+[a-z]	lowercase letters
+[A-Z]	uppercase
+[0-9]	digits
+✅ Shortcuts
+Pattern	Meaning
+\d	digit
+\w	word (a-z, A-Z, 0-9, _)
+\s	whitespace
+❌ Negation
+[^a-z] // NOT lowercase
+🔁 5. Quantifiers
+Symbol	Meaning
++	1 or more
+*	0 or more
+?	0 or 1
+{n}	exactly n
+{n,m}	between n and m
+📌 Example
+/\d+/ // one or more digits
+👀 6. Lookahead & Lookbehind
+👉 Lookahead (check ahead)
+\d(?=px)
+
+✔ Match number only if followed by "px"
+
+👉 Negative Lookahead
+\d(?!px)
+
+✔ Match if NOT followed by "px"
+
+👉 Lookbehind
+(?<=₹)\d+
+
+✔ Match numbers after ₹
+
+🎯 7. Capturing Groups
+👉 Grouping
+(\d{3})-(\d{2})
+👉 Access groups
+const match = "123-45".match(/(\d{3})-(\d{2})/);
+match[1]; // 123
+🔁 8. Backreferences
+/(ha)\1/
+
+✔ Matches "haha"
+
+🎯 Real Use Cases
+📧 Email Validation
+/^\w+@\w+\.\w+$/
+🔐 Password (basic)
+/^(?=.*\d).{6,}$/
+📱 Phone Number
+/^\d{10}$/
+🎯 Interview Points
+Regex = pattern matching tool
+Flags (g, i) very important
+Groups + backreferences frequently asked
