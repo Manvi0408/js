@@ -1,0 +1,118 @@
+⚡ 1. Sync vs Async JavaScript
+🧠 Synchronous (Blocking)
+console.log("A");
+console.log("B");
+
+👉 Output: A → B (line by line)
+
+🚀 Asynchronous (Non-blocking)
+console.log("A");
+
+setTimeout(() => {
+  console.log("B");
+}, 1000);
+
+console.log("C");
+
+👉 Output: A → C → B
+
+🎯 Key Idea
+
+👉 Async = doesn't wait, runs in background
+
+🔄 2. async vs defer (Script Loading)
+⚡ async
+<script src="app.js" async></script>
+Loads parallel
+Executes immediately when ready
+❌ Order NOT guaranteed
+⚡ defer
+<script src="app.js" defer></script>
+Loads parallel
+Executes after HTML parsed
+✅ Order preserved
+🌐 3. Fetch API
+👉 What is it?
+Used to get data from server (API)
+📌 Example
+fetch("https://api.example.com/data")
+  .then(res => res.json())
+  .then(data => console.log(data));
+📦 Common Resources
+JSON (most common)
+Images
+HTML
+Files
+🔁 4. HTTP Methods
+Method	Use
+GET	fetch data
+POST	send data
+PUT	update
+DELETE	remove
+📌 Example (POST)
+fetch("/api", {
+  method: "POST",
+  body: JSON.stringify({ name: "Manvi" }),
+});
+🧠 res.json()
+res.json()
+
+👉 Converts response → JavaScript object
+
+🤝 5. Promises
+👉 What is Promise?
+Represents future result
+📊 States
+pending
+fulfilled ✅
+rejected ❌
+📌 Example
+const p = new Promise((resolve, reject) => {
+  resolve("Success");
+});
+🔗 6. Promise Chaining
+fetch("/api")
+  .then(res => res.json())
+  .then(data => console.log(data))
+  .catch(err => console.log(err));
+✨ 7. Async / Await (IMPORTANT)
+👉 Cleaner syntax
+async function getData() {
+  const res = await fetch("/api");
+  const data = await res.json();
+  console.log(data);
+}
+🎯 Key Points
+async → function returns promise
+await → waits for result
+⚙️ 8. JS Engine & Runtime
+🧠 JS Engine
+Executes JS (e.g. Chrome → V8)
+🧠 Runtime
+Provides:
+Web APIs
+Event loop
+🔁 Event Loop
+
+👉 Handles async tasks
+
+📍 9. Geolocation API
+👉 What is it?
+Gets user location
+📌 Example
+navigator.geolocation.getCurrentPosition(
+  (pos) => {
+    console.log(pos.coords.latitude, pos.coords.longitude);
+  },
+  (err) => {
+    console.log(err);
+  }
+);
+⚠️ Requires
+User permission
+HTTPS
+🎯 Interview Points
+Async ≠ parallel, it’s non-blocking
+fetch() returns promise
+async/await > .then() readability
+Event loop = core concept
