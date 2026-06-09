@@ -1,0 +1,218 @@
+🧠 What is Supabase API?
+
+First understand what Supabase is.
+
+Supabase is an open-source backend platform that gives you:
+
+PostgreSQL Database
+Authentication (Login/Signup)
+Storage (images/files)
+Real-time updates
+APIs automatically generated for your database
+
+Think of it as:
+
+Frontend (React/Next.js)
+        ↓
+     Supabase
+        ↓
+ PostgreSQL Database
+🚀 The coolest thing about Supabase
+
+Normally, if you create a database, you also need to write:
+
+Spring Boot APIs
+
+like:
+
+GET /users
+POST /users
+DELETE /users/1
+
+But Supabase automatically creates these APIs for you.
+
+Example
+
+Suppose you create a table:
+
+users
+id	name
+1	Manvi
+2	Rahul
+
+Supabase automatically gives API access to this table.
+
+Without Supabase
+
+You would need:
+
+React
+   ↓
+Spring Boot API
+   ↓
+PostgreSQL
+
+You write all backend code yourself.
+
+With Supabase
+React
+   ↓
+Supabase API
+   ↓
+PostgreSQL
+
+No custom backend required for basic operations.
+
+Example: Fetch Users
+
+Using Supabase JavaScript SDK:
+
+const { data, error } = await supabase
+  .from("users")
+  .select("*");
+
+Behind the scenes Supabase calls its API and returns:
+
+[
+  {
+    "id": 1,
+    "name": "Manvi"
+  }
+]
+Example: Insert User
+await supabase
+  .from("users")
+  .insert([
+    {
+      name: "Manvi"
+    }
+  ]);
+
+Supabase API inserts the row into PostgreSQL.
+
+Real-Life Analogy
+
+Imagine opening a restaurant.
+
+Traditional way
+
+You hire:
+
+Chef
+Waiter
+Cashier
+Manager
+
+Equivalent to:
+
+Database
+Backend
+Auth
+Storage
+
+all built separately.
+
+Supabase way
+
+You rent a fully managed restaurant.
+
+Most infrastructure is already there.
+
+You focus on serving customers.
+
+What is the Supabase API Key?
+
+When you create a project, Supabase gives:
+
+Project URL
+https://xyz.supabase.co
+API Key
+eyJhbGciOi...
+
+Your app uses them:
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+Why is the API key needed?
+
+Supabase needs to know:
+
+Which project?
+Who is making requests?
+What permissions do they have?
+
+The key answers those questions.
+
+Two Important Keys
+1. Anon Key ✅
+
+Example:
+
+NEXT_PUBLIC_SUPABASE_ANON_KEY
+Safe for frontend use
+Used in React/Next.js apps
+Limited permissions
+Protected by Row Level Security (RLS)
+2. Service Role Key 🚨
+
+Example:
+
+SUPABASE_SERVICE_ROLE_KEY
+Full database access
+Can bypass security rules
+Backend only
+Never expose publicly
+Why should you not share the Service Role Key?
+
+If someone gets it, they may:
+
+Read your database
+Delete records
+Insert fake data
+Bypass security rules
+
+Think of it as:
+
+Anon Key = Visitor Pass
+Service Role Key = Master Key
+
+You can hand someone a visitor pass.
+
+You should never hand them the master key.
+
+Example from your projects
+
+For something like MediBuddy:
+
+React Frontend
+      ↓
+Supabase API
+      ↓
+Users Table
+Doctors Table
+Medicine Table
+
+Instead of building:
+
+Spring Boot
+Controllers
+Repositories
+Services
+Authentication
+
+Supabase handles much of that for you.
+
+Interview Definition
+
+Supabase is a Backend-as-a-Service (BaaS) platform that provides a PostgreSQL database, authentication, storage, and automatically generated APIs. Developers can interact with their database directly through Supabase APIs without building a custom backend for basic CRUD operations.
+
+One-Line Memory Trick
+Traditional:
+Frontend → Backend API → Database
+
+Supabase:
+Frontend → Supabase API → Database
+
+So Supabase API is the automatically generated interface that lets your application read, write, update, and delete data from your Supabase PostgreSQL database.
