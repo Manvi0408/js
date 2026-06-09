@@ -1,0 +1,98 @@
+Do We Need an API to Post Data?
+
+Yes.
+
+When a user creates a post:
+
+Frontend
+    ↓
+POST API Request
+    ↓
+Backend
+    ↓
+Database
+
+Example:
+
+POST /api/posts
+{
+  "caption": "My Goa Trip"
+}
+
+The API validates and stores the data.
+
+Without an API, the frontend should not directly access the database because:
+
+Credentials would be exposed
+Security would be compromised
+Anyone could modify data
+What is an API Key?
+
+Many APIs require authentication.
+
+Examples:
+
+OpenAI API
+Google Maps API
+Stripe API
+
+An API key looks like:
+
+sk-xxxxxxxx
+
+The API key tells the service:
+
+Who are you?
+Are you authorized?
+Which account should be billed?
+Why Should You Not Share API Keys?
+
+An API key is similar to a credit card.
+
+If someone gets your API key, they may:
+
+Use your API quota
+Generate charges on your account
+Access your services
+Abuse your resources
+
+Example:
+
+If someone gets your OpenAI API key, they can send requests using your account and consume your credits.
+
+Where Should API Keys Be Stored?
+Wrong
+const API_KEY = "secret-key";
+
+Directly inside frontend code.
+
+Anyone can see it.
+
+Correct
+Frontend
+    ↓
+Backend
+    ↓
+External API
+
+The key stays on the backend.
+
+What is Supabase?
+
+Supabase is a Backend-as-a-Service (BaaS) platform.
+
+It provides:
+
+PostgreSQL Database
+Authentication
+Storage
+Real-time features
+Automatically generated APIs
+
+Architecture:
+
+Frontend
+    ↓
+Supabase API
+    ↓
+PostgreSQL
