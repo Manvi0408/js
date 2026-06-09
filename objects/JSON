@@ -1,39 +1,199 @@
-What is JSON and how do you access values using bracket and dot notation?
+What is JSON?
 
-JSON stands for JavaScript Object Notation. It is a lightweight, text-based data format that is commonly used to exchange data between a server and a web application.
+JSON (JavaScript Object Notation) is a lightweight format used to store and exchange data between systems.
 
-One of the reasons why JSON is so popular in web development is because it is both machine-parseable and human-readable.
+Think of JSON as a standard way of packaging data so that a frontend, backend, database, or API can all understand it.
 
-Since JSON is language-independent, you can easily send JSON data from a Java application to a Python application, or from a JavaScript application to a C# application.
+Real-World Analogy 🧠
 
-JSON supports many data types including objects, arrays, strings, booleans, null, and numbers.
+Imagine you're filling out an online form:
 
-Here's an example of a JSON object:
+Name: Manvi
+Age: 21
+College: SRM
 
-Example Code
+JSON stores the same information as:
+
 {
-  "name": "Alice",
-  "age": 30,
-  "isStudent": false,
-  "list of courses": ["Mathematics", "Physics", "Computer Science"]
+  "name": "Manvi",
+  "age": 21,
+  "college": "SRM"
 }
-As you can see, JSON uses key-value pairs to store information and each pair is separated by a comma. Each key must be wrapped in double quotes, otherwise you will get an error.
 
-To access data from a JSON object, you can either use dot or bracket notation. In this example, we are using dot notation to access the age from the JSON object:
+It's basically a collection of key-value pairs.
 
-Example Code
-import data from "./example.json" with { type: "json" };
+Why is JSON Used?
 
-console.log(data.age);
-This particular example is using what is known as an import statement, which imports the JSON object into this file so we have access to it. You will learn more about the import statement in a future lesson.
+When a React frontend requests data from a backend:
 
-You can also use bracket notation to access information from JSON objects. Here is an example of accessing the list of courses array:
+React App
+    ↓
+Spring Boot API
+    ↓
+Database
 
-Example Code
-import data from "./example.json" with { type: "json" };
+The backend usually sends data in JSON format.
 
-console.log(data["list of courses"]);
-Using bracket notation is particularly useful here because the key contains multiple words separated by spaces. If we tried to use dot notation, it would result in an error.
+Example API response:
 
-In summary, JSON is a versatile format that can store many data types, including arrays and nested objects. By using dot notation or bracket notation, you can easily access the values stored within a JSON object.
+{
+  "id": 101,
+  "name": "Manvi",
+  "email": "manvi@example.com"
+}
 
+React receives this JSON and displays it on the screen.
+
+JSON Rules 📌
+Keys must be in double quotes
+
+✅ Correct:
+
+{
+  "name": "Manvi"
+}
+
+❌ Incorrect:
+
+{
+  name: "Manvi"
+}
+Strings use double quotes
+{
+  "city": "Ghaziabad"
+}
+Numbers don't need quotes
+{
+  "age": 21
+}
+Booleans
+{
+  "isStudent": true
+}
+Arrays
+{
+  "skills": ["React", "TypeScript", "Spring Boot"]
+}
+Nested Objects
+{
+  "user": {
+    "name": "Manvi",
+    "age": 21
+  }
+}
+JSON vs JavaScript Object
+
+JavaScript Object:
+
+const user = {
+  name: "Manvi",
+  age: 21
+};
+
+JSON:
+
+{
+  "name": "Manvi",
+  "age": 21
+}
+
+Difference:
+
+JSON keys must be in double quotes.
+JSON is a data format.
+JavaScript objects are actual JS variables.
+Converting Between JS Objects and JSON
+Object → JSON
+const user = {
+  name: "Manvi",
+  age: 21
+};
+
+const jsonString = JSON.stringify(user);
+
+console.log(jsonString);
+
+Output:
+
+{"name":"Manvi","age":21}
+JSON → Object
+const jsonString = '{"name":"Manvi","age":21}';
+
+const user = JSON.parse(jsonString);
+
+console.log(user.name);
+
+Output:
+
+Manvi
+In React (Very Common)
+
+Fetching API data:
+
+fetch("/api/users")
+  .then(response => response.json())
+  .then(data => console.log(data));
+
+Here:
+
+response.json()
+
+converts the JSON response from the server into a JavaScript object that React can use.
+
+Interview Definition 🎯
+
+JSON (JavaScript Object Notation) is a lightweight, text-based data interchange format used to store and transmit structured data as key-value pairs. It is commonly used for communication between frontend applications and backend APIs.
+
+JSON Object
+│
+├── "name"     → "Manvi"
+├── "age"      → 21
+├── "college"  → "SRM"
+└── "skills"   → ["React", "TypeScript", "Java"]
+
+{
+  "name": "Manvi",
+  "age": 21,
+  "college": "SRM",
+  "skills": ["React", "TypeScript", "Java"]
+}
+
+Or think of it like a labeled box 📦:
+
+┌─────────────────────────┐
+│         USER            │
+├─────────────────────────┤
+│ name    : Manvi         │
+│ age     : 21            │
+│ college : SRM           │
+│ skills  : React, TS     │
+└─────────────────────────┘
+
+Memory trick 🧠:
+
+JSON = Dictionary / Map / HashMap
+
+Key      Value
+-----    -----
+name  →  Manvi
+age   →  21
+city  →  Ghaziabad
+
+In C++ terms:
+
+unordered_map<string, string>
+
+is conceptually similar to:
+
+{
+  "name": "Manvi",
+  "city": "Ghaziabad"
+}
+
+The biggest use of JSON is:
+
+Frontend (React)
+       ⇅ JSON
+Backend (Spring Boot/Node)
+       ⇅ JSON
+Database
