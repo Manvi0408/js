@@ -1,0 +1,341 @@
+=========================
+4. FUNCTIONS IN JAVASCRIPT
+=========================
+
+Functions are reusable blocks of code that perform a specific task.
+
+Syntax:
+
+function greet() {
+    console.log("Hello");
+}
+
+greet();
+
+--------------------------------------------------
+1. FUNCTION DECLARATION
+--------------------------------------------------
+
+A function defined using the function keyword.
+
+Example:
+
+function add(a, b) {
+    return a + b;
+}
+
+console.log(add(2, 3)); // 5
+
+Features:
+✔ Hoisted
+✔ Can be called before declaration
+
+Example:
+
+sayHello();
+
+function sayHello() {
+    console.log("Hello");
+}
+
+--------------------------------------------------
+2. FUNCTION EXPRESSION
+--------------------------------------------------
+
+A function stored inside a variable.
+
+Example:
+
+const add = function(a, b) {
+    return a + b;
+};
+
+console.log(add(2, 3));
+
+Features:
+✔ Not hoisted like function declarations
+✔ Treated like a variable
+
+Example:
+
+const greet = function() {
+    console.log("Hello");
+};
+
+--------------------------------------------------
+3. ARROW FUNCTIONS
+--------------------------------------------------
+
+A shorter way to write functions.
+
+Normal Function:
+
+function add(a, b) {
+    return a + b;
+}
+
+Arrow Function:
+
+const add = (a, b) => {
+    return a + b;
+};
+
+Short Form:
+
+const add = (a, b) => a + b;
+
+console.log(add(2, 3));
+
+Why use Arrow Functions?
+✔ Shorter syntax
+✔ Common in React and modern JS
+
+--------------------------------------------------
+4. PARAMETERS & RETURN VALUES
+--------------------------------------------------
+
+Parameters:
+Values received by a function.
+
+function greet(name) {
+    console.log("Hello " + name);
+}
+
+greet("Manvi");
+
+Return Value:
+Value sent back from a function.
+
+function add(a, b) {
+    return a + b;
+}
+
+let result = add(2, 3);
+
+console.log(result); // 5
+
+--------------------------------------------------
+5. DEFAULT PARAMETERS
+--------------------------------------------------
+
+Used when no value is passed.
+
+Example:
+
+function greet(name = "Guest") {
+    console.log("Hello " + name);
+}
+
+greet();         // Hello Guest
+greet("Manvi");  // Hello Manvi
+
+Benefits:
+✔ Avoid undefined values
+✔ Cleaner code
+
+--------------------------------------------------
+6. REST PARAMETERS (...)
+--------------------------------------------------
+
+Collect multiple arguments into a single array.
+
+Example:
+
+function sum(...numbers) {
+    return numbers.reduce((a, b) => a + b, 0);
+}
+
+console.log(sum(1, 2, 3, 4)); // 10
+
+Here:
+
+numbers = [1, 2, 3, 4]
+
+Use when number of arguments is unknown.
+
+--------------------------------------------------
+7. SPREAD OPERATOR (...)
+--------------------------------------------------
+
+Expands arrays or objects into individual elements.
+
+Array Example:
+
+const arr1 = [1, 2, 3];
+
+const arr2 = [...arr1, 4, 5];
+
+console.log(arr2);
+
+Output:
+
+[1, 2, 3, 4, 5]
+
+Object Example:
+
+const user = {
+    name: "Manvi"
+};
+
+const updatedUser = {
+    ...user,
+    city: "Noida"
+};
+
+Use Cases:
+✔ Copy arrays
+✔ Copy objects
+✔ Merge arrays/objects
+
+--------------------------------------------------
+REST VS SPREAD
+--------------------------------------------------
+
+REST → Collects values
+
+function test(...args) {
+    console.log(args);
+}
+
+SPREAD → Expands values
+
+const nums = [1, 2, 3];
+console.log(...nums);
+
+Easy Trick:
+
+REST   = Pack values
+SPREAD = Unpack values
+
+--------------------------------------------------
+8. HIGHER ORDER FUNCTIONS (HOF)
+--------------------------------------------------
+
+A function that:
+
+1. Takes another function as an argument
+OR
+2. Returns a function
+
+Example:
+
+function greet() {
+    console.log("Hello");
+}
+
+function execute(fn) {
+    fn();
+}
+
+execute(greet);
+
+execute() is a Higher Order Function.
+
+Common HOFs:
+
+map()
+filter()
+reduce()
+forEach()
+
+Example:
+
+const nums = [1, 2, 3];
+
+const doubled = nums.map(num => num * 2);
+
+--------------------------------------------------
+9. CALLBACK FUNCTIONS
+--------------------------------------------------
+
+A function passed as an argument to another function.
+
+Example:
+
+function greet(name) {
+    console.log("Hello " + name);
+}
+
+function processUser(callback) {
+    callback("Manvi");
+}
+
+processUser(greet);
+
+Here:
+greet = Callback Function
+
+Why?
+Because it is passed into another function.
+
+--------------------------------------------------
+10. IIFE
+(Immediately Invoked Function Expression)
+--------------------------------------------------
+
+A function that runs immediately after being created.
+
+Syntax:
+
+(function() {
+    console.log("I run immediately!");
+})();
+
+Output:
+
+I run immediately!
+
+Arrow Version:
+
+(() => {
+    console.log("I run immediately!");
+})();
+
+Uses:
+✔ Avoid global variables
+✔ Create private scope
+✔ Run setup code immediately
+
+--------------------------------------------------
+INTERVIEW DEFINITIONS
+--------------------------------------------------
+
+Function Declaration:
+A function defined using the function keyword.
+
+Function Expression:
+A function stored inside a variable.
+
+Arrow Function:
+A shorter syntax for writing functions using =>.
+
+Default Parameter:
+A default value used when no argument is passed.
+
+Rest Parameter:
+Collects multiple arguments into an array.
+
+Spread Operator:
+Expands arrays or objects into individual values.
+
+Higher Order Function:
+A function that takes another function as an argument or returns a function.
+
+Callback Function:
+A function passed as an argument to another function.
+
+IIFE:
+A function that executes immediately after it is defined.
+
+--------------------------------------------------
+MOST ASKED INTERVIEW QUESTION
+--------------------------------------------------
+
+What is the difference between Rest and Spread?
+
+Rest (...) collects multiple values into one array.
+
+Spread (...) expands an array or object into individual values.
+
+REST   = Pack
+SPREAD = Unpack
