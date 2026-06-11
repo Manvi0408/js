@@ -42,3 +42,191 @@ console.log(copyArray);     // [1, 2, 3, 4]
 In this example, adding an element to copyArray doesn't affect originalArray.
 
 In summary, shallow copies of arrays can be easily created using methods like concat(), slice(), or the spread operator. These methods are useful for creating new arrays that can be manipulated independently of the original array.
+
+
+Bilkul. Interview mein samjhane ke liye is tarah yaad rakho:
+
+Sabse Pehle: Reference Kya Hota Hai?
+const user1 = {
+  name: "Manvi"
+};
+
+const user2 = user1;
+
+Yahan user2 = user1 karne se copy nahi banti.
+
+Dono variables same object ko point kar rahe hain.
+
+user1 ----+
+          |
+          v
+      {name:"Manvi"}
+          ^
+          |
+user2 ----+
+
+Ab agar:
+
+user2.name = "Rahul";
+
+to
+
+console.log(user1.name);
+
+Output:
+
+Rahul
+
+Kyuki object ek hi hai.
+
+Shallow Copy Kya Hai?
+
+Shallow copy mein sirf outer object copy hota hai.
+
+Andar ke nested objects copy nahi hote, unka reference copy hota hai.
+
+const user1 = {
+  name: "Manvi",
+  address: {
+    city: "Noida"
+  }
+};
+
+const user2 = { ...user1 };
+
+Memory:
+
+user1 ---> {
+             name:"Manvi",
+             address ----+
+                         |
+                         v
+                    {city:"Noida"}
+          }
+
+user2 ---> {
+             name:"Manvi",
+             address ----+
+                         |
+                         v
+                    {city:"Noida"}
+          }
+
+Notice karo:
+
+user1 aur user2 alag objects hain ✅
+Lekin address same object hai ❌
+Case 1: Top-Level Property Change
+user2.name = "Rahul";
+
+Output:
+
+user1.name // Manvi
+user2.name // Rahul
+
+Koi problem nahi.
+
+Case 2: Nested Property Change
+user2.address.city = "Delhi";
+
+Output:
+
+user1.address.city // Delhi
+user2.address.city // Delhi
+
+😲 Original bhi change ho gaya.
+
+Kyun?
+
+Kyuki address dono mein same reference hai.
+
+Deep Copy Kya Hai?
+
+Deep copy mein poora object clone hota hai.
+
+Outer bhi copy hota hai aur nested objects bhi copy hote hain.
+
+const user2 = structuredClone(user1);
+
+Memory:
+
+user1 ---> {
+             name:"Manvi",
+             address ---> {city:"Noida"}
+          }
+
+user2 ---> {
+             name:"Manvi",
+             address ---> {city:"Noida"}
+          }
+
+Ab dono ke address alag hain.
+
+Change Karke Dekho
+user2.address.city = "Delhi";
+
+Output:
+
+user1.address.city // Noida
+user2.address.city // Delhi
+
+Original object safe hai.
+
+Real Life Example
+
+Socho tumhare paas ek file hai.
+
+Shallow Copy
+
+Tumne sirf first page photocopy kiya.
+
+Andar ke pages dono files mein same hain.
+
+Original File
+   |
+   ---> Shared Pages
+
+Copied File
+   |
+   ---> Same Shared Pages
+
+Agar andar wala page edit karoge to dono files mein change dikhega.
+
+Deep Copy
+
+Tumne poori file photocopy kar di.
+
+Original File --> Independent
+
+Copied File --> Independent
+
+Ab kisi bhi file mein edit karo, dusri par effect nahi padega.
+
+Shallow Copy Banane Ke Tarike
+const copy = { ...obj };
+
+const copy = Object.assign({}, obj);
+
+const arrCopy = [...arr];
+
+Ye sab shallow copy hain.
+
+Deep Copy Banane Ka Best Tarika
+const deepCopy = structuredClone(obj);
+
+Modern JavaScript mein recommended.
+
+Interview One-Liner
+
+Shallow Copy: "Outer object copy hota hai, lekin nested objects ka reference share hota hai."
+
+Deep Copy: "Outer aur nested dono objects copy hote hain, isliye original object par koi effect nahi padta."
+
+Quick Trick 🚀
+Shallow Copy = Upar-Upar Copy
+
+Deep Copy = Pura Ghar Copy
+
+Bas ye line yaad rakhna:
+
+Shallow copy mein nested objects shared hote hain, deep copy mein sab kuch independent hota hai.
