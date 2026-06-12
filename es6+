@@ -1,0 +1,234 @@
+=========================
+ES6+ IN JAVASCRIPT
+=========================
+
+ES6 stands for ECMAScript 2015.
+
+ECMAScript is the official standard of JavaScript.
+
+ES6 introduced many modern features that made JavaScript easier, cleaner, and more powerful.
+
+When people say "ES6+" they mean:
+
+ES6 + ES7 + ES8 + newer JavaScript features released after 2015.
+
+--------------------------------------------------
+WHY ES6 IS IMPORTANT?
+--------------------------------------------------
+
+Before ES6:
+
+- More code
+- Harder to read
+- Less powerful
+
+After ES6:
+
+- Cleaner syntax
+- Easier coding
+- Better performance
+- Widely used in React, Next.js, Node.js
+
+--------------------------------------------------
+MOST IMPORTANT ES6+ FEATURES
+--------------------------------------------------
+
+1. let and const
+
+Before:
+
+var name = "Manvi";
+
+ES6:
+
+let age = 20;
+const country = "India";
+
+Why?
+
+✔ Block Scope
+✔ Safer than var
+
+--------------------------------------------------
+2. Arrow Functions
+
+Before:
+
+function add(a, b) {
+    return a + b;
+}
+
+ES6:
+
+const add = (a, b) => a + b;
+
+Shorter and cleaner.
+
+--------------------------------------------------
+3. Template Literals
+
+Before:
+
+let name = "Manvi";
+
+console.log("Hello " + name);
+
+ES6:
+
+console.log(`Hello ${name}`);
+
+Output:
+
+Hello Manvi
+
+--------------------------------------------------
+4. Destructuring
+
+const user = {
+    name: "Manvi",
+    age: 20
+};
+
+const { name, age } = user;
+
+No need to write:
+
+user.name
+user.age
+
+--------------------------------------------------
+5. Spread Operator (...)
+
+const arr1 = [1, 2, 3];
+
+const arr2 = [...arr1, 4, 5];
+
+Output:
+
+[1,2,3,4,5]
+
+Used for copying and merging.
+
+--------------------------------------------------
+6. Rest Parameters (...)
+
+function sum(...nums) {
+    return nums;
+}
+
+sum(1,2,3);
+
+Output:
+
+[1,2,3]
+
+Collects multiple values.
+
+--------------------------------------------------
+7. Default Parameters
+
+function greet(name = "Guest") {
+    console.log(name);
+}
+
+greet();
+
+Output:
+
+Guest
+
+--------------------------------------------------
+8. Classes
+
+ES5:
+
+function Person(name) {
+    this.name = name;
+}
+
+ES6:
+
+class Person {
+    constructor(name) {
+        this.name = name;
+    }
+}
+
+Cleaner OOP syntax.
+
+--------------------------------------------------
+9. Promises
+
+Used for asynchronous operations.
+
+const promise = new Promise(
+    (resolve, reject) => {
+        resolve("Success");
+    }
+);
+
+--------------------------------------------------
+10. Async/Await
+
+Makes async code easier.
+
+async function getData() {
+    const data = await fetch(url);
+}
+
+Used heavily in APIs.
+
+--------------------------------------------------
+11. Modules
+
+Export:
+
+export const name = "Manvi";
+
+Import:
+
+import { name } from "./file";
+
+Used in React and Next.js.
+
+--------------------------------------------------
+12. for...of Loop
+
+const nums = [1,2,3];
+
+for (const num of nums) {
+    console.log(num);
+}
+
+Output:
+
+1
+2
+3
+
+--------------------------------------------------
+INTERVIEW QUESTION
+--------------------------------------------------
+
+What is ES6?
+
+Answer:
+
+ES6 (ECMAScript 2015) is a major JavaScript update that introduced modern features such as let, const, arrow functions, template literals, destructuring, spread operator, classes, promises, and modules.
+
+--------------------------------------------------
+MOST ASKED ES6 FEATURES
+--------------------------------------------------
+
+1. let & const
+2. Arrow Functions
+3. Template Literals
+4. Destructuring
+5. Spread Operator
+6. Rest Parameters
+7. Classes
+8. Promises
+9. Async/Await
+10. Modules
+
+These are asked in almost every JavaScript interview.
