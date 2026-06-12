@@ -1,0 +1,214 @@
+Event Capturing
+Grandparent
+   ↓
+Parent
+   ↓
+Child
+
+Direction:
+
+Grandparent → Parent → Child
+
+The event travels from top to bottom.
+
+Example
+
+HTML:
+
+<div id="grandparent">
+    <div id="parent">
+        <button id="child">
+            Click Me
+        </button>
+    </div>
+</div>
+
+JavaScript:
+
+grandparent.addEventListener(
+    "click",
+    () => {
+        console.log("Grandparent");
+    },
+    true
+);
+
+parent.addEventListener(
+    "click",
+    () => {
+        console.log("Parent");
+    },
+    true
+);
+
+child.addEventListener(
+    "click",
+    () => {
+        console.log("Child");
+    },
+    true
+);
+
+Notice the third parameter = true.
+
+This enables capturing mode.
+
+Output
+
+When you click the button:
+
+Grandparent
+Parent
+Child
+
+Why?
+
+Because the event starts from the top and moves downward.
+
+Real-Life Example
+
+Imagine a school inspection.
+
+Principal
+   ↓
+Teacher
+   ↓
+Student
+
+The message travels:
+
+Principal → Teacher → Student
+
+This is exactly how Event Capturing works.
+
+Easy Comparison
+
+Suppose you click a button.
+
+Bubbling
+Button Clicked
+Parent Clicked
+Grandparent Clicked
+
+Direction:
+
+Child → Parent → Grandparent
+Capturing
+Grandparent Clicked
+Parent Clicked
+Button Clicked
+
+Direction:
+
+Grandparent → Parent → Child
+Why Do We Need true?
+
+Default behavior is bubbling.
+
+element.addEventListener(
+    "click",
+    callback,
+    true
+);
+
+The true tells JavaScript:
+
+"Handle this event during the capturing phase."
+
+Without true, bubbling is used.
+
+Interview Definition
+
+Event Capturing is a process where an event starts from the outermost ancestor element and propagates downward to the target element.
+
+Bubbling vs Capturing
+Event Bubbling	Event Capturing
+Child → Parent	Parent → Child
+Bottom to Top	Top to Bottom
+Default behavior	Requires true
+Most commonly used	Less commonly used
+Easy Memory Trick 🚀
+Bubbling = Bubble goes UP ⬆️
+
+Child
+  ↑
+Parent
+  ↑
+Grandparent
+
+-------------------------
+
+Capturing = Catch from TOP ⬇️
+
+Grandparent
+   ↓
+Parent
+   ↓
+Child
+One-Line Interview Answer
+
+Event Capturing is the phase where an event travels from the parent elements down to the target child element before the target handles the event.
+
+if we dont writetrue means that its first occuring in child
+
+Yes, exactly. ✅
+
+If you don't pass true, JavaScript uses Event Bubbling by default.
+
+Example:
+
+parent.addEventListener("click", () => {
+    console.log("Parent");
+});
+
+child.addEventListener("click", () => {
+    console.log("Child");
+});
+
+When you click the child button:
+
+Child
+Parent
+
+Why?
+
+Because the event is handled at the target element (child) first and then bubbles up to the parent.
+
+With true
+parent.addEventListener("click", () => {
+    console.log("Parent");
+}, true);
+
+child.addEventListener("click", () => {
+    console.log("Child");
+}, true);
+
+Output:
+
+Parent
+Child
+
+Now JavaScript handles the event during the capturing phase, so it starts from the parent and goes down to the child.
+
+Interview-Friendly Understanding
+
+When you click a button, the event actually goes through phases:
+
+1. Capturing Phase
+   Document → Parent → Child
+
+2. Target Phase
+   Child
+
+3. Bubbling Phase
+   Child → Parent → Document
+
+By default (true not provided), your event listeners run in the bubbling phase, so you see:
+
+Child → Parent
+
+That's why it feels like the event occurs on the child first. 🚀
+
+One-line answer
+
+"If we don't pass true to addEventListener, the listener runs in the bubbling phase by default, so the event is handled on the child element first and then propagates to its parent elements."
