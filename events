@@ -1,0 +1,374 @@
+=========================
+9. EVENTS IN JAVASCRIPT
+=========================
+
+Events are actions that happen in a web page.
+
+Examples:
+✔ Button Click
+✔ Typing in Keyboard
+✔ Submitting a Form
+✔ Mouse Hover
+
+JavaScript can listen to these events and perform actions.
+
+--------------------------------------------------
+1. EVENT LISTENERS
+--------------------------------------------------
+
+An Event Listener waits for an event to happen.
+
+Syntax:
+
+element.addEventListener("event", function);
+
+Example:
+
+const btn = document.getElementById("btn");
+
+btn.addEventListener("click", () => {
+    console.log("Button Clicked");
+});
+
+When user clicks the button,
+the function executes.
+
+--------------------------------------------------
+2. CLICK EVENTS
+--------------------------------------------------
+
+Triggered when a user clicks an element.
+
+Example:
+
+<button id="btn">Click Me</button>
+
+JavaScript:
+
+btn.addEventListener("click", () => {
+    alert("Button Clicked");
+});
+
+Common Interview Question:
+"What event is used when a button is clicked?"
+
+Answer:
+click
+
+--------------------------------------------------
+3. KEYBOARD EVENTS
+--------------------------------------------------
+
+Triggered when keys are pressed or released.
+
+Common Events:
+
+keydown
+keyup
+
+Example:
+
+document.addEventListener("keydown", (event) => {
+    console.log(event.key);
+});
+
+If user presses A:
+
+Output:
+
+A
+
+Useful For:
+✔ Shortcuts
+✔ Games
+✔ Search Bars
+
+--------------------------------------------------
+4. FORM EVENTS
+--------------------------------------------------
+
+Used when interacting with forms.
+
+Common Events:
+
+submit
+change
+input
+
+Example:
+
+const form = document.querySelector("form");
+
+form.addEventListener("submit", () => {
+    console.log("Form Submitted");
+});
+
+--------------------------------------------------
+
+Input Example:
+
+input.addEventListener("input", (e) => {
+    console.log(e.target.value);
+});
+
+Runs whenever user types.
+
+--------------------------------------------------
+5. EVENT BUBBLING
+--------------------------------------------------
+
+Event moves from Child → Parent → Grandparent.
+
+Example:
+
+<div id="parent">
+    <button id="child">Click</button>
+</div>
+
+JavaScript:
+
+parent.addEventListener("click", () => {
+    console.log("Parent");
+});
+
+child.addEventListener("click", () => {
+    console.log("Child");
+});
+
+Click Button:
+
+Output:
+
+Child
+Parent
+
+Why?
+
+Event first happens on child,
+then bubbles upward.
+
+This is Event Bubbling.
+
+--------------------------------------------------
+
+Direction:
+
+Button
+   ↑
+Parent
+   ↑
+Body
+
+Child → Parent → Body
+
+--------------------------------------------------
+6. EVENT CAPTURING
+--------------------------------------------------
+
+Opposite of Bubbling.
+
+Event moves from Parent → Child.
+
+Example:
+
+parent.addEventListener(
+    "click",
+    () => {
+        console.log("Parent");
+    },
+    true
+);
+
+child.addEventListener(
+    "click",
+    () => {
+        console.log("Child");
+    }
+);
+
+Output:
+
+Parent
+Child
+
+Because capturing runs first.
+
+--------------------------------------------------
+
+Direction:
+
+Body
+   ↓
+Parent
+   ↓
+Child
+
+Parent → Child
+
+--------------------------------------------------
+7. EVENT DELEGATION
+--------------------------------------------------
+
+One of the MOST ASKED interview topics.
+
+Instead of adding listeners to many child elements,
+add one listener to the parent.
+
+Example:
+
+<ul id="list">
+    <li>Apple</li>
+    <li>Mango</li>
+    <li>Banana</li>
+</ul>
+
+JavaScript:
+
+document
+.getElementById("list")
+.addEventListener("click", (e) => {
+
+    console.log(e.target.textContent);
+
+});
+
+Click Banana:
+
+Output:
+
+Banana
+
+--------------------------------------------------
+
+Benefits:
+
+✔ Better Performance
+✔ Less Memory Usage
+✔ Works for Dynamically Added Elements
+
+--------------------------------------------------
+
+Real Life Example:
+
+Instead of assigning one security guard
+to every room,
+
+Assign one guard at the building entrance.
+
+That's Event Delegation.
+
+--------------------------------------------------
+8. PREVENT DEFAULT
+--------------------------------------------------
+
+Stops the browser's default behavior.
+
+Example:
+
+<form id="myForm">
+
+    <button type="submit">
+        Submit
+    </button>
+
+</form>
+
+JavaScript:
+
+form.addEventListener("submit", (e) => {
+
+    e.preventDefault();
+
+    console.log("Form Submitted");
+
+});
+
+--------------------------------------------------
+
+Without preventDefault():
+
+✔ Page reloads
+
+With preventDefault():
+
+✔ Page does not reload
+
+Useful For:
+
+✔ Form Validation
+✔ AJAX Requests
+✔ React Forms
+
+--------------------------------------------------
+INTERVIEW DEFINITIONS
+--------------------------------------------------
+
+Event:
+An action performed by the user or browser.
+
+Event Listener:
+A function that waits for an event.
+
+Click Event:
+Triggered when an element is clicked.
+
+Keyboard Event:
+Triggered when keys are pressed or released.
+
+Form Event:
+Triggered during form interactions.
+
+Event Bubbling:
+Event travels from child element to parent.
+
+Event Capturing:
+Event travels from parent element to child.
+
+Event Delegation:
+Using one parent event listener to handle events for multiple child elements.
+
+preventDefault():
+Stops the browser's default behavior.
+
+--------------------------------------------------
+MOST ASKED INTERVIEW QUESTION
+--------------------------------------------------
+
+Difference Between
+Event Bubbling and Event Capturing
+
+Event Bubbling:
+
+Child → Parent
+
+Example Output:
+
+Child
+Parent
+
+--------------------------------------------------
+
+Event Capturing:
+
+Parent → Child
+
+Example Output:
+
+Parent
+Child
+
+--------------------------------------------------
+
+Easy Trick 🚀
+
+Bubbling = Bubble Goes Up ⬆️
+
+Child → Parent
+
+Capturing = Catch From Top ⬇️
+
+Parent → Child
+
+Delegation = One Parent Handles All Children 👨‍👧‍👦
+
+preventDefault() = Stop Browser's Default Action 🛑
