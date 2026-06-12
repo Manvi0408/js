@@ -1,0 +1,118 @@
+This is a very common confusion. Let's make it super simple.
+
+1. What is an API?
+
+API is just a way for two applications to communicate.
+
+Example:
+
+Frontend (React/Next.js)
+        ↓
+       API
+        ↓
+Backend Server
+
+Think of API as a waiter in a restaurant.
+
+You (Frontend)
+      ↓
+Waiter (API)
+      ↓
+Kitchen (Backend)
+
+The waiter takes your request and brings back the response.
+
+2. What is Fetch API?
+
+Fetch API is a JavaScript tool used to call an API.
+
+Example:
+
+fetch("https://api.example.com/users")
+
+Here:
+
+fetch() = Tool
+
+API = Destination
+
+Real-life analogy:
+
+API = Restaurant
+
+fetch() = Your phone call to restaurant
+
+You use fetch() to communicate with the API.
+
+3. What is REST API?
+
+REST API is a type/style of API.
+
+It follows rules using HTTP methods:
+
+GET
+POST
+PUT
+PATCH
+DELETE
+
+Example:
+
+GET    /users
+POST   /users
+PUT    /users/1
+DELETE /users/1
+
+Most modern backend APIs are REST APIs.
+
+Complete Picture
+
+Suppose Instagram has a backend.
+
+Backend provides a REST API:
+
+GET /posts
+POST /posts
+DELETE /posts/1
+
+Your frontend uses Fetch API:
+
+fetch("/posts")
+
+to call that REST API.
+
+Easy Analogy
+API
+
+The restaurant itself.
+
+REST API
+
+The restaurant's menu/rules.
+
+Order Food
+Cancel Order
+View Order
+Fetch API
+
+The phone call you make to order food.
+
+Interview Answer
+
+API is a communication interface between applications. REST API is a type of API that follows REST principles and uses HTTP methods like GET, POST, PUT, PATCH, and DELETE. Fetch API is a JavaScript built-in method used to send requests to APIs and receive responses.
+
+One-Line Memory Trick 🚀
+API       = Communication Bridge
+
+REST API  = API Design/Rules
+
+Fetch API = JavaScript Tool to Call APIs
+Example Together
+fetch("https://api.example.com/users")
+fetch()                     → Fetch API
+https://api.example.com     → API Endpoint
+GET /users                  → REST API Route
+
+So:
+
+REST API provides the data, Fetch API requests the data, and API is the general concept of communication between systems. ✅
