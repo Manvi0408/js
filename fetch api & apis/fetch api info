@@ -1,0 +1,427 @@
+====================================
+FETCH API & APIs IN JAVASCRIPT
+====================================
+
+API = Application Programming Interface
+
+Simple Definition:
+
+An API allows two applications to communicate with each other.
+
+Real Life Example:
+
+Food Delivery App
+
+You
+↓
+Food Delivery App
+↓
+Restaurant
+
+The app acts as a bridge.
+
+Similarly:
+
+Frontend
+↓
+API
+↓
+Backend / Database
+
+--------------------------------------------------
+1. WHAT IS FETCH API?
+--------------------------------------------------
+
+Fetch API is a JavaScript method used to make
+HTTP requests to a server.
+
+Example:
+
+fetch("https://api.example.com/users")
+    .then(response => response.json())
+    .then(data => console.log(data));
+
+Used for:
+
+✔ Getting Data
+✔ Sending Data
+✔ Updating Data
+✔ Deleting Data
+
+--------------------------------------------------
+2. HTTP METHODS
+--------------------------------------------------
+
+HTTP Methods tell the server what action to perform.
+
+Most Important:
+
+GET
+POST
+PUT
+PATCH
+DELETE
+
+Easy Trick:
+
+GET    → Read Data
+POST   → Create Data
+PUT    → Replace Data
+PATCH  → Update Data
+DELETE → Remove Data
+
+--------------------------------------------------
+3. GET METHOD
+--------------------------------------------------
+
+Used to fetch data from server.
+
+Example:
+
+fetch("https://api.example.com/users")
+
+--------------------------------------------------
+
+Real Life Example:
+
+Open Instagram
+
+App requests posts from server.
+
+Server sends posts.
+
+GET = Retrieve Data
+
+--------------------------------------------------
+4. POST METHOD
+--------------------------------------------------
+
+Used to create new data.
+
+Example:
+
+fetch("https://api.example.com/users", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        name: "Manvi"
+    })
+});
+
+--------------------------------------------------
+
+Real Life Example:
+
+Creating a new account.
+
+POST = Add New Data
+
+--------------------------------------------------
+5. PUT METHOD
+--------------------------------------------------
+
+Used to completely replace existing data.
+
+Example:
+
+fetch("https://api.example.com/users/1", {
+    method: "PUT",
+    body: JSON.stringify({
+        name: "Manvi",
+        age: 20
+    })
+});
+
+--------------------------------------------------
+
+Imagine User:
+
+Before:
+
+{
+    name: "Rahul",
+    age: 18
+}
+
+PUT:
+
+{
+    name: "Manvi",
+    age: 20
+}
+
+Entire object replaced.
+
+--------------------------------------------------
+6. PATCH METHOD
+--------------------------------------------------
+
+Used to partially update data.
+
+Example:
+
+fetch("https://api.example.com/users/1", {
+    method: "PATCH",
+    body: JSON.stringify({
+        age: 21
+    })
+});
+
+--------------------------------------------------
+
+Before:
+
+{
+    name: "Manvi",
+    age: 20
+}
+
+After:
+
+{
+    name: "Manvi",
+    age: 21
+}
+
+Only changed field updated.
+
+--------------------------------------------------
+7. DELETE METHOD
+--------------------------------------------------
+
+Used to remove data.
+
+Example:
+
+fetch("https://api.example.com/users/1", {
+    method: "DELETE"
+});
+
+--------------------------------------------------
+
+Real Life Example:
+
+Delete Instagram Post
+
+DELETE = Remove Data
+
+--------------------------------------------------
+8. JSON
+--------------------------------------------------
+
+JSON = JavaScript Object Notation
+
+Used for exchanging data between frontend and backend.
+
+Example:
+
+{
+    "name": "Manvi",
+    "age": 20
+}
+
+--------------------------------------------------
+
+Why JSON?
+
+✔ Lightweight
+✔ Easy to Read
+✔ Easy to Send Over Network
+
+--------------------------------------------------
+
+Convert Object → JSON
+
+const user = {
+    name: "Manvi"
+};
+
+JSON.stringify(user);
+
+Output:
+
+'{"name":"Manvi"}'
+
+--------------------------------------------------
+
+Convert JSON → Object
+
+JSON.parse(jsonData);
+
+--------------------------------------------------
+9. API INTEGRATION
+--------------------------------------------------
+
+API Integration means connecting frontend
+with backend APIs.
+
+Example:
+
+Frontend
+↓
+Fetch API
+↓
+Backend API
+↓
+Database
+
+--------------------------------------------------
+
+Example:
+
+async function getUsers() {
+
+    const response =
+        await fetch(
+            "https://api.example.com/users"
+        );
+
+    const data =
+        await response.json();
+
+    console.log(data);
+}
+
+--------------------------------------------------
+
+Real Life Example:
+
+Weather App
+
+Frontend
+↓
+Weather API
+↓
+Weather Server
+
+Server sends weather data.
+
+--------------------------------------------------
+10. REST APIs
+--------------------------------------------------
+
+REST = Representational State Transfer
+
+REST APIs follow standard HTTP methods.
+
+Most backend applications expose REST APIs.
+
+--------------------------------------------------
+
+Example Endpoints:
+
+GET    /users
+POST   /users
+PUT    /users/1
+PATCH  /users/1
+DELETE /users/1
+
+--------------------------------------------------
+
+Think:
+
+Users Resource
+
+GET     → View User
+POST    → Create User
+PUT     → Replace User
+PATCH   → Update User
+DELETE  → Remove User
+
+--------------------------------------------------
+INTERVIEW DEFINITIONS
+--------------------------------------------------
+
+API:
+A way for different applications to communicate.
+
+Fetch API:
+A JavaScript API used to make HTTP requests.
+
+GET:
+Retrieve data from server.
+
+POST:
+Create new data on server.
+
+PUT:
+Replace existing data completely.
+
+PATCH:
+Partially update existing data.
+
+DELETE:
+Remove data from server.
+
+JSON:
+A lightweight format used to exchange data.
+
+API Integration:
+Connecting frontend and backend using APIs.
+
+REST API:
+An API architecture that uses HTTP methods to perform CRUD operations.
+
+--------------------------------------------------
+MOST ASKED INTERVIEW QUESTIONS
+--------------------------------------------------
+
+Q. Difference between PUT and PATCH?
+
+PUT
+
+✔ Replaces entire resource
+
+PATCH
+
+✔ Updates only specific fields
+
+--------------------------------------------------
+
+Q. Difference between GET and POST?
+
+GET
+
+✔ Fetch data
+✔ Data comes from server
+
+POST
+
+✔ Send data
+✔ Create new resource
+
+--------------------------------------------------
+
+Q. Why JSON?
+
+✔ Easy to read
+✔ Lightweight
+✔ Supported by almost every language
+
+--------------------------------------------------
+EASY MEMORY TRICK 🚀
+--------------------------------------------------
+
+GET    → Read 📖
+
+POST   → Create ➕
+
+PUT    → Replace 🔄
+
+PATCH  → Update ✏️
+
+DELETE → Remove ❌
+
+----------------------------------
+
+Frontend
+   ↓
+Fetch API
+   ↓
+REST API
+   ↓
+Backend
+   ↓
+Database
