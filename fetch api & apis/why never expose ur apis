@@ -1,0 +1,104 @@
+This is a good interview question.
+
+First, a small correction:
+
+✅ Frontend APIs/endpoints are usually exposed.
+❌ Secret API keys, tokens, database credentials, and private backend APIs should not be exposed.
+
+Why Shouldn't We Expose Sensitive APIs?
+1. Security Risk
+
+Suppose you expose:
+
+const API_KEY = "sk-123456";
+
+Anyone can open DevTools and see it.
+
+They can then:
+
+Use your API
+Consume your quota
+Generate charges on your account
+2. Unauthorized Access
+
+Imagine an API:
+
+DELETE /users/1
+
+If not protected, anyone could call:
+
+fetch("/users/1", {
+  method: "DELETE"
+});
+
+and delete data.
+
+3. Database Protection
+
+Never expose:
+
+Database URL
+Username
+Password
+
+Otherwise attackers may directly access your database.
+
+4. Abuse and Spam
+
+If your API is public without authentication:
+
+POST /send-email
+
+Attackers can send thousands of requests.
+
+Result:
+
+Spam
+High server costs
+Service disruption
+How Do We Protect APIs?
+Authentication
+JWT Token
+OAuth
+Session Authentication
+Authorization
+
+Check whether the user is allowed to perform the action.
+
+Example:
+
+Admin → Delete User ✅
+
+Normal User → Delete User ❌
+Environment Variables
+
+Store secrets in:
+
+.env
+
+Example:
+
+OPENAI_API_KEY=xxxx
+DATABASE_URL=xxxx
+
+Do not expose them to the browser.
+
+Next.js Example
+
+❌ Bad:
+
+const apiKey = "secret-key";
+
+inside frontend code.
+
+✅ Good:
+
+Store it in backend environment variables and call it through a server route.
+
+Interview Answer
+
+We should not expose sensitive APIs, API keys, tokens, or database credentials because attackers can misuse them, access unauthorized data, consume resources, or compromise the application. Sensitive operations should be protected using authentication, authorization, and environment variables.
+
+One-Line Answer
+
+"Exposing sensitive APIs or API keys can lead to unauthorized access, security vulnerabilities, data breaches, and misuse of backend resources." 🚀
