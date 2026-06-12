@@ -1,0 +1,309 @@
+=================================
+SCOPE & HOISTING IN JAVASCRIPT
+=================================
+
+Scope determines where a variable can be accessed in your code.
+
+In simple words:
+
+"Scope decides from where a variable is visible and usable."
+
+--------------------------------------------------
+1. GLOBAL SCOPE
+--------------------------------------------------
+
+A variable declared outside all functions and blocks.
+
+Example:
+
+let name = "Manvi";
+
+function greet() {
+    console.log(name);
+}
+
+greet();
+
+Output:
+
+Manvi
+
+Here, name is available everywhere.
+
+Global Scope = Accessible from any part of the program.
+
+--------------------------------------------------
+2. FUNCTION SCOPE
+--------------------------------------------------
+
+Variables declared with var inside a function
+can only be used inside that function.
+
+Example:
+
+function test() {
+    var age = 20;
+    console.log(age);
+}
+
+test();
+
+console.log(age);
+
+Output:
+
+20
+ReferenceError
+
+Because age exists only inside test().
+
+Function Scope = Visible only inside the function.
+
+--------------------------------------------------
+3. BLOCK SCOPE
+--------------------------------------------------
+
+Variables declared using let and const
+exist only inside the block {}.
+
+Example:
+
+{
+    let city = "Noida";
+    const country = "India";
+}
+
+console.log(city);
+
+Output:
+
+ReferenceError
+
+Because city exists only inside the block.
+
+Examples of blocks:
+
+if() {}
+for() {}
+while() {}
+{}
+
+Block Scope = Visible only inside the block.
+
+--------------------------------------------------
+4. LEXICAL SCOPE
+--------------------------------------------------
+
+An inner function can access variables
+from its outer function.
+
+Example:
+
+function outer() {
+    let name = "Manvi";
+
+    function inner() {
+        console.log(name);
+    }
+
+    inner();
+}
+
+outer();
+
+Output:
+
+Manvi
+
+Why?
+
+Because inner() can access variables from outer().
+
+This is called Lexical Scope.
+
+Easy Definition:
+
+A child function can access variables
+of its parent function.
+
+--------------------------------------------------
+REAL LIFE EXAMPLE OF LEXICAL SCOPE
+--------------------------------------------------
+
+Think of a family:
+
+Grandfather
+   |
+Father
+   |
+Son
+
+Son can access Father's things.
+Father can access Grandfather's things.
+
+But Grandfather cannot access Son's things.
+
+Same happens in JavaScript scopes.
+
+--------------------------------------------------
+5. HOISTING
+--------------------------------------------------
+
+Hoisting means JavaScript moves declarations
+to the top before executing code.
+
+Example:
+
+console.log(name);
+
+var name = "Manvi";
+
+Output:
+
+undefined
+
+JavaScript sees it like:
+
+var name;
+
+console.log(name);
+
+name = "Manvi";
+
+Only declaration is moved,
+not the value assignment.
+
+--------------------------------------------------
+VAR HOISTING
+--------------------------------------------------
+
+console.log(age);
+
+var age = 20;
+
+Output:
+
+undefined
+
+No error.
+
+Because var is hoisted.
+
+--------------------------------------------------
+LET & CONST HOISTING
+--------------------------------------------------
+
+console.log(age);
+
+let age = 20;
+
+Output:
+
+ReferenceError
+
+Why?
+
+Because let and const are hoisted too,
+but cannot be used before declaration.
+
+This leads to TDZ.
+
+--------------------------------------------------
+6. TEMPORAL DEAD ZONE (TDZ)
+--------------------------------------------------
+
+TDZ is the time between:
+
+1. Variable creation
+2. Variable initialization
+
+During this time,
+the variable exists but cannot be accessed.
+
+Example:
+
+console.log(age);
+
+let age = 20;
+
+Output:
+
+ReferenceError
+
+Here:
+
+--------- TDZ ---------
+console.log(age);
+let age = 20;
+-----------------------
+
+Before line 2 executes,
+age is in the Temporal Dead Zone.
+
+--------------------------------------------------
+WHY TDZ EXISTS?
+--------------------------------------------------
+
+To prevent bugs caused by using variables
+before they are properly initialized.
+
+--------------------------------------------------
+VAR VS LET VS CONST
+--------------------------------------------------
+
+var
+✔ Function Scoped
+✔ Hoisted
+✔ Can be redeclared
+✔ Accessible before declaration (undefined)
+
+let
+✔ Block Scoped
+✔ Hoisted
+✔ Cannot be redeclared
+✔ TDZ exists
+
+const
+✔ Block Scoped
+✔ Hoisted
+✔ Cannot be redeclared
+✔ Must be initialized immediately
+✔ TDZ exists
+
+--------------------------------------------------
+QUICK INTERVIEW DEFINITIONS
+--------------------------------------------------
+
+Global Scope:
+Variables accessible throughout the program.
+
+Function Scope:
+Variables accessible only inside a function.
+
+Block Scope:
+Variables accessible only inside a block {}.
+
+Lexical Scope:
+Inner functions can access variables from outer functions.
+
+Hoisting:
+JavaScript moves declarations to the top before execution.
+
+Temporal Dead Zone (TDZ):
+The period between variable creation and initialization where let and const cannot be accessed.
+
+--------------------------------------------------
+EASY TRICK
+--------------------------------------------------
+
+Global Scope  = Whole House 🌍
+
+Function Scope = One Room 🚪
+
+Block Scope = One Cupboard 📦
+
+Lexical Scope = Child can use Parent's things 👨‍👦
+
+Hoisting = Declaration moved to top ⬆️
+
+TDZ = Variable exists but "Do Not Touch Yet" 🚫
