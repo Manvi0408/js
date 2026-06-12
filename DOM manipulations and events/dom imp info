@@ -1,0 +1,428 @@
+====================================
+DOM (DOCUMENT OBJECT MODEL)
+====================================
+
+DOM is a representation of an HTML page as a tree of objects.
+
+JavaScript uses the DOM to access and modify HTML elements.
+
+Simple Definition:
+
+"The DOM allows JavaScript to interact with HTML and CSS."
+
+--------------------------------------------------
+1. DOM TREE
+--------------------------------------------------
+
+HTML:
+
+<html>
+    <body>
+        <h1>Hello</h1>
+        <p>Welcome</p>
+    </body>
+</html>
+
+DOM Tree:
+
+html
+ |
+ body
+ |------ h1
+ |         |
+ |       Hello
+ |
+ |------ p
+           |
+        Welcome
+
+Each HTML tag becomes a node in the DOM tree.
+
+--------------------------------------------------
+2. SELECTING ELEMENTS
+--------------------------------------------------
+
+Before changing an element,
+we must first select it.
+
+JavaScript provides several methods.
+
+--------------------------------------------------
+3. getElementById()
+--------------------------------------------------
+
+Selects an element using its id.
+
+HTML:
+
+<h1 id="title">Hello</h1>
+
+JavaScript:
+
+const heading =
+document.getElementById("title");
+
+console.log(heading);
+
+--------------------------------------------------
+
+Most Important:
+
+ID must be unique.
+
+Returns only one element.
+
+--------------------------------------------------
+4. querySelector()
+--------------------------------------------------
+
+Selects the first matching element.
+
+HTML:
+
+<h1 class="title">Hello</h1>
+
+JavaScript:
+
+const heading =
+document.querySelector(".title");
+
+--------------------------------------------------
+
+Examples:
+
+document.querySelector("#title");
+document.querySelector(".box");
+document.querySelector("p");
+
+--------------------------------------------------
+
+Returns only the first match.
+
+--------------------------------------------------
+5. querySelectorAll()
+--------------------------------------------------
+
+Selects all matching elements.
+
+HTML:
+
+<p>One</p>
+<p>Two</p>
+<p>Three</p>
+
+JavaScript:
+
+const paragraphs =
+document.querySelectorAll("p");
+
+console.log(paragraphs);
+
+--------------------------------------------------
+
+Output:
+
+NodeList(3)
+
+--------------------------------------------------
+
+Loop Example:
+
+paragraphs.forEach(p => {
+    console.log(p.textContent);
+});
+
+Output:
+
+One
+Two
+Three
+
+--------------------------------------------------
+6. CHANGING CONTENT
+--------------------------------------------------
+
+Change Text:
+
+HTML:
+
+<h1 id="title">Hello</h1>
+
+JavaScript:
+
+document.getElementById("title")
+.textContent = "Welcome";
+
+Output:
+
+Welcome
+
+--------------------------------------------------
+
+Change HTML:
+
+document.getElementById("title")
+.innerHTML = "<span>Hi</span>";
+
+--------------------------------------------------
+
+Difference:
+
+textContent
+→ Plain text
+
+innerHTML
+→ HTML content
+
+--------------------------------------------------
+7. CHANGING STYLES
+--------------------------------------------------
+
+JavaScript can change CSS.
+
+HTML:
+
+<h1 id="title">Hello</h1>
+
+JavaScript:
+
+const title =
+document.getElementById("title");
+
+title.style.color = "red";
+title.style.fontSize = "40px";
+
+--------------------------------------------------
+
+Output:
+
+Red colored text
+40px font size
+
+--------------------------------------------------
+8. CREATING ELEMENTS
+--------------------------------------------------
+
+Create a new HTML element.
+
+Example:
+
+const para =
+document.createElement("p");
+
+para.textContent =
+"New Paragraph";
+
+--------------------------------------------------
+
+Add To Page:
+
+document.body.appendChild(para);
+
+Output:
+
+New Paragraph added to page.
+
+--------------------------------------------------
+
+Common Methods:
+
+createElement()
+appendChild()
+
+--------------------------------------------------
+9. REMOVING ELEMENTS
+--------------------------------------------------
+
+HTML:
+
+<p id="msg">Hello</p>
+
+JavaScript:
+
+const msg =
+document.getElementById("msg");
+
+msg.remove();
+
+--------------------------------------------------
+
+Output:
+
+Paragraph disappears.
+
+--------------------------------------------------
+10. DOM TRAVERSAL
+--------------------------------------------------
+
+Traversal means moving between elements.
+
+Example HTML:
+
+<div id="parent">
+    <p>First</p>
+    <p>Second</p>
+</div>
+
+--------------------------------------------------
+
+Parent Element
+
+const child =
+document.querySelector("p");
+
+console.log(child.parentElement);
+
+Output:
+
+<div id="parent">
+
+--------------------------------------------------
+
+Children
+
+const parent =
+document.getElementById("parent");
+
+console.log(parent.children);
+
+Output:
+
+HTMLCollection(2)
+
+--------------------------------------------------
+
+First Child
+
+parent.firstElementChild
+
+Output:
+
+<p>First</p>
+
+--------------------------------------------------
+
+Last Child
+
+parent.lastElementChild
+
+Output:
+
+<p>Second</p>
+
+--------------------------------------------------
+
+Next Sibling
+
+child.nextElementSibling
+
+Output:
+
+<p>Second</p>
+
+--------------------------------------------------
+
+Previous Sibling
+
+child.previousElementSibling
+
+Output:
+
+null
+
+(Because First Element)
+
+--------------------------------------------------
+QUICK INTERVIEW DEFINITIONS
+--------------------------------------------------
+
+DOM:
+A tree-like representation of an HTML document that allows JavaScript to access and modify web pages.
+
+DOM Tree:
+A hierarchical structure where HTML elements become nodes.
+
+getElementById():
+Selects an element by its unique id.
+
+querySelector():
+Selects the first matching element.
+
+querySelectorAll():
+Selects all matching elements.
+
+textContent:
+Changes or retrieves text inside an element.
+
+innerHTML:
+Changes or retrieves HTML content inside an element.
+
+style:
+Used to modify CSS properties with JavaScript.
+
+createElement():
+Creates a new HTML element.
+
+appendChild():
+Adds an element to the DOM.
+
+remove():
+Removes an element from the DOM.
+
+DOM Traversal:
+Moving between parent, child, and sibling elements.
+
+--------------------------------------------------
+MOST ASKED INTERVIEW QUESTION
+--------------------------------------------------
+
+Difference Between querySelector()
+and querySelectorAll()
+
+querySelector()
+
+✔ Returns first matching element
+✔ Returns single element
+
+Example:
+
+document.querySelector(".box")
+
+--------------------------------------------------
+
+querySelectorAll()
+
+✔ Returns all matching elements
+✔ Returns NodeList
+
+Example:
+
+document.querySelectorAll(".box")
+
+--------------------------------------------------
+
+Easy Trick:
+
+getElementById()
+→ Select by ID 🆔
+
+querySelector()
+→ First Match 🎯
+
+querySelectorAll()
+→ All Matches 🎯🎯🎯
+
+textContent
+→ Text Only 📝
+
+innerHTML
+→ HTML + Text 🌐
+
+createElement()
+→ Create New Element ➕
+
+remove()
+→ Delete Element ❌
+
+DOM Traversal
+→ Move Around DOM Tree 🌳
