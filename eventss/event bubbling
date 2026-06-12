@@ -1,0 +1,177 @@
+Event Bubbling (Super Easy Explanation)
+
+Imagine this HTML:
+
+<div id="parent">
+    <button id="child">Click Me</button>
+</div>
+
+Here:
+
+Parent (div)
+   |
+   └── Child (button)
+
+Now suppose both have click event listeners.
+
+const parent = document.getElementById("parent");
+const child = document.getElementById("child");
+
+parent.addEventListener("click", () => {
+    console.log("Parent Clicked");
+});
+
+child.addEventListener("click", () => {
+    console.log("Button Clicked");
+});
+What Happens When You Click the Button?
+
+You clicked the button, right?
+
+Most beginners expect:
+
+Button Clicked
+
+But actual output is:
+
+Button Clicked
+Parent Clicked
+Why?
+
+Because of Event Bubbling.
+
+When an event occurs on a child element:
+
+Event runs on the child.
+Then it moves to the parent.
+Then to the grandparent.
+Then to the body.
+Then to the document.
+
+Like a bubble rising upward in water.
+
+Button
+   ↑
+Parent Div
+   ↑
+Body
+   ↑
+Document
+
+That's why it's called Event Bubbling.
+
+Real-Life Example
+
+Imagine a family:
+
+Grandfather
+    |
+Father
+    |
+Child
+
+Child shouts:
+
+"I clicked!"
+
+Then Father hears it.
+
+Then Grandfather hears it.
+
+The message travels upward.
+
+Same thing happens in Event Bubbling.
+
+Child → Parent → Grandparent
+Visual Example
+
+HTML:
+
+<div id="grandparent">
+    <div id="parent">
+        <button id="child">
+            Click Me
+        </button>
+    </div>
+</div>
+
+JavaScript:
+
+grandparent.addEventListener("click", () => {
+    console.log("Grandparent");
+});
+
+parent.addEventListener("click", () => {
+    console.log("Parent");
+});
+
+child.addEventListener("click", () => {
+    console.log("Child");
+});
+
+Click the button.
+
+Output:
+
+Child
+Parent
+Grandparent
+
+See how the event moved upward?
+
+How to Stop Event Bubbling?
+
+Sometimes you only want the child event.
+
+Use:
+
+event.stopPropagation();
+
+Example:
+
+child.addEventListener("click", (event) => {
+    event.stopPropagation();
+    console.log("Child");
+});
+
+Now clicking button gives:
+
+Child
+
+Parent and Grandparent won't run.
+
+Why is Event Bubbling Useful?
+
+Because of Event Delegation.
+
+Instead of attaching 100 listeners:
+
+button1.addEventListener(...)
+button2.addEventListener(...)
+button3.addEventListener(...)
+
+Attach one listener to the parent:
+
+parent.addEventListener("click", (e) => {
+    console.log(e.target);
+});
+
+This works because clicks bubble up to the parent.
+
+Interview Definition
+
+Event Bubbling is a process in which an event starts from the target (child) element and then propagates upward through its parent elements up to the document.
+
+Easy Trick 🚀
+BUBBLING = Bubble goes UP
+
+Button
+   ↑
+Parent
+   ↑
+Body
+   ↑
+Document
+One-Line Answer for Interview
+
+Event Bubbling means when an event occurs on a child element, it automatically propagates upward to its parent and ancestor elements.
