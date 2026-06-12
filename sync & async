@@ -1,0 +1,543 @@
+====================================
+ASYNCHRONOUS JAVASCRIPT
+====================================
+
+JavaScript is single-threaded.
+
+It can do only one task at a time.
+
+To handle tasks that take time
+(API calls, timers, database requests),
+JavaScript uses asynchronous programming.
+
+--------------------------------------------------
+1. SYNCHRONOUS VS ASYNCHRONOUS
+--------------------------------------------------
+
+SYNCHRONOUS
+
+Code runs line by line.
+
+Example:
+
+console.log("A");
+console.log("B");
+console.log("C");
+
+Output:
+
+A
+B
+C
+
+Next line waits for previous line.
+
+--------------------------------------------------
+
+ASYNCHRONOUS
+
+Some tasks run in the background.
+
+Example:
+
+console.log("A");
+
+setTimeout(() => {
+    console.log("B");
+}, 2000);
+
+console.log("C");
+
+Output:
+
+A
+C
+B
+
+Why?
+
+JavaScript doesn't wait 2 seconds.
+It continues executing the next line.
+
+--------------------------------------------------
+2. CALLBACK FUNCTIONS
+--------------------------------------------------
+
+A callback is a function passed as an argument
+to another function.
+
+Example:
+
+function greet(name) {
+    console.log("Hello " + name);
+}
+
+function processUser(callback) {
+    callback("Manvi");
+}
+
+processUser(greet);
+
+Output:
+
+Hello Manvi
+
+--------------------------------------------------
+
+Why callbacks?
+
+Used when a task finishes and we want
+another function to run.
+
+--------------------------------------------------
+3. CALLBACK HELL
+--------------------------------------------------
+
+When callbacks are nested inside callbacks.
+
+Example:
+
+getUser(function(user) {
+
+    getPosts(user, function(posts) {
+
+        getComments(posts, function(comments) {
+
+            console.log(comments);
+
+        });
+
+    });
+
+});
+
+--------------------------------------------------
+
+Looks like:
+
+getUser(
+    getPosts(
+        getComments(
+            ...
+        )
+    )
+)
+
+--------------------------------------------------
+
+Problems:
+
+❌ Hard to read
+❌ Hard to debug
+❌ Hard to maintain
+
+This is called:
+
+"Callback Hell"
+
+or
+
+"Pyramid of Doom"
+
+--------------------------------------------------
+4. PROMISES
+--------------------------------------------------
+
+Promises solve callback hell.
+
+A Promise represents a future value.
+
+Think:
+
+"I promise I'll give you the result later."
+
+--------------------------------------------------
+
+Creating a Promise:
+
+const promise = new Promise(
+    (resolve, reject) => {
+
+        let success = true;
+
+        if (success) {
+            resolve("Success");
+        } else {
+            reject("Failed");
+        }
+
+    }
+);
+
+--------------------------------------------------
+5. PROMISE STATES
+--------------------------------------------------
+
+A Promise has 3 states.
+
+1. Pending
+2. Fulfilled
+3. Rejected
+
+--------------------------------------------------
+
+PENDING
+
+Promise is still working.
+
+Example:
+
+Fetching data from server.
+
+--------------------------------------------------
+
+FULFILLED
+
+Promise completed successfully.
+
+resolve()
+
+--------------------------------------------------
+
+REJECTED
+
+Promise failed.
+
+reject()
+
+--------------------------------------------------
+
+Real Life Example:
+
+Food Order
+
+Pending
+↓
+Restaurant Cooking
+
+Fulfilled
+↓
+Food Delivered
+
+Rejected
+↓
+Order Cancelled
+
+--------------------------------------------------
+6. USING .then() AND .catch()
+--------------------------------------------------
+
+promise
+.then(result => {
+    console.log(result);
+})
+.catch(error => {
+    console.log(error);
+});
+
+--------------------------------------------------
+
+Example:
+
+fetch(url)
+.then(response => response.json())
+.then(data => console.log(data))
+.catch(error => console.log(error));
+
+--------------------------------------------------
+7. PROMISE CHAINING
+--------------------------------------------------
+
+Multiple .then() calls connected together.
+
+Example:
+
+fetch(url)
+
+.then(response => response.json())
+
+.then(data => {
+    console.log(data);
+    return data.id;
+})
+
+.then(id => {
+    console.log(id);
+})
+
+.catch(error => {
+    console.log(error);
+});
+
+--------------------------------------------------
+
+Why?
+
+Each .then() receives the result
+of the previous .then().
+
+--------------------------------------------------
+8. Promise.all()
+--------------------------------------------------
+
+Runs multiple promises together.
+
+Waits for ALL promises to finish.
+
+Example:
+
+Promise.all([
+    fetch("/users"),
+    fetch("/posts"),
+    fetch("/comments")
+])
+.then(results => {
+    console.log(results);
+});
+
+--------------------------------------------------
+
+Important:
+
+✔ All must succeed
+
+If one fails:
+
+Entire Promise.all fails.
+
+--------------------------------------------------
+
+Real Life Example:
+
+You order:
+
+Pizza
+Burger
+Cold Drink
+
+You want all items before eating.
+
+--------------------------------------------------
+9. Promise.race()
+--------------------------------------------------
+
+Returns the first promise to finish.
+
+Example:
+
+Promise.race([
+    fetch("/server1"),
+    fetch("/server2")
+])
+.then(result => {
+    console.log(result);
+});
+
+--------------------------------------------------
+
+Whoever finishes first wins.
+
+--------------------------------------------------
+
+Real Life Example:
+
+You book two taxis.
+
+Whichever arrives first,
+you take that one.
+
+--------------------------------------------------
+10. ASYNC / AWAIT
+--------------------------------------------------
+
+Modern way to work with promises.
+
+Makes async code look synchronous.
+
+--------------------------------------------------
+
+Without Async/Await:
+
+fetch(url)
+.then(res => res.json())
+.then(data => console.log(data));
+
+--------------------------------------------------
+
+With Async/Await:
+
+async function getData() {
+
+    const response = await fetch(url);
+
+    const data = await response.json();
+
+    console.log(data);
+}
+
+--------------------------------------------------
+
+Why use it?
+
+✔ Cleaner
+✔ Easier to read
+✔ Easier to debug
+
+--------------------------------------------------
+11. ERROR HANDLING (try/catch)
+--------------------------------------------------
+
+Used with async/await.
+
+Example:
+
+async function getData() {
+
+    try {
+
+        const response =
+            await fetch(url);
+
+        const data =
+            await response.json();
+
+        console.log(data);
+
+    } catch(error) {
+
+        console.log(error);
+
+    }
+
+}
+
+--------------------------------------------------
+
+If API fails:
+
+Control goes directly to catch block.
+
+--------------------------------------------------
+
+Real Life Example:
+
+try
+↓
+Attempt task
+
+catch
+↓
+Handle failure
+
+--------------------------------------------------
+INTERVIEW DEFINITIONS
+--------------------------------------------------
+
+Synchronous:
+Code executes line by line.
+
+Asynchronous:
+Tasks can run in the background without blocking execution.
+
+Callback:
+A function passed as an argument to another function.
+
+Callback Hell:
+Multiple nested callbacks making code difficult to read.
+
+Promise:
+An object representing the eventual completion or failure of an asynchronous operation.
+
+Pending:
+Promise is still executing.
+
+Fulfilled:
+Promise completed successfully.
+
+Rejected:
+Promise failed.
+
+Promise Chaining:
+Connecting multiple .then() methods together.
+
+Promise.all():
+Waits for all promises to complete successfully.
+
+Promise.race():
+Returns the first promise that settles.
+
+Async/Await:
+Modern syntax for handling promises.
+
+try/catch:
+Used to handle errors in async code.
+
+--------------------------------------------------
+MOST ASKED INTERVIEW QUESTIONS
+--------------------------------------------------
+
+Q. Difference between synchronous and asynchronous?
+
+Synchronous:
+Tasks execute one after another.
+
+Asynchronous:
+Tasks can execute later without blocking the main thread.
+
+--------------------------------------------------
+
+Q. Difference between Promise.all() and Promise.race()?
+
+Promise.all()
+
+Waits for ALL promises.
+
+Promise.race()
+
+Returns FIRST completed promise.
+
+--------------------------------------------------
+
+Q. Why Async/Await?
+
+✔ Cleaner code
+✔ Better readability
+✔ Easier error handling
+
+--------------------------------------------------
+EASY MEMORY TRICK 🚀
+--------------------------------------------------
+
+Callback
+↓
+Problem
+
+Callback Hell
+↓
+Big Problem
+
+Promise
+↓
+Solution
+
+Async/Await
+↓
+Best Solution
+
+----------------------------------
+
+Promise States:
+
+Pending ⏳
+Fulfilled ✅
+Rejected ❌
+
+----------------------------------
+
+Promise.all()
+
+Everyone must finish 👨‍👩‍👧‍👦
+
+Promise.race()
+
+First one wins 🏁
