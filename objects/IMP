@@ -1,0 +1,355 @@
+=========================
+7. OBJECTS IN JAVASCRIPT
+=========================
+
+Objects are used to store related data in key-value pairs.
+
+Think of an object as a real person's profile.
+
+Example:
+
+const user = {
+    name: "Manvi",
+    age: 20,
+    city: "Noida"
+};
+
+Here:
+
+name, age, city = Keys
+"Manvi", 20, "Noida" = Values
+
+--------------------------------------------------
+1. OBJECT CREATION
+--------------------------------------------------
+
+Method 1: Object Literal (Most Common)
+
+const user = {
+    name: "Manvi",
+    age: 20
+};
+
+Access Properties:
+
+console.log(user.name);
+console.log(user.age);
+
+Output:
+
+Manvi
+20
+
+--------------------------------------------------
+
+Method 2: Using new Object()
+
+const user = new Object();
+
+user.name = "Manvi";
+user.age = 20;
+
+--------------------------------------------------
+2. NESTED OBJECTS
+--------------------------------------------------
+
+An object inside another object.
+
+Example:
+
+const user = {
+    name: "Manvi",
+    address: {
+        city: "Noida",
+        state: "UP"
+    }
+};
+
+Access Nested Properties:
+
+console.log(user.address.city);
+
+Output:
+
+Noida
+
+--------------------------------------------------
+
+Real Life Example:
+
+Student
+   |
+   ---> Address
+            |
+            ---> City
+            ---> State
+
+--------------------------------------------------
+3. OBJECT METHODS
+--------------------------------------------------
+
+A function inside an object is called a method.
+
+Example:
+
+const user = {
+    name: "Manvi",
+
+    greet: function() {
+        console.log("Hello");
+    }
+};
+
+user.greet();
+
+Output:
+
+Hello
+
+--------------------------------------------------
+
+Using this
+
+const user = {
+    name: "Manvi",
+
+    greet() {
+        console.log("Hello " + this.name);
+    }
+};
+
+user.greet();
+
+Output:
+
+Hello Manvi
+
+--------------------------------------------------
+4. DESTRUCTURING
+--------------------------------------------------
+
+Used to extract values from an object and store them in variables.
+
+Without Destructuring:
+
+const user = {
+    name: "Manvi",
+    age: 20
+};
+
+const name = user.name;
+const age = user.age;
+
+--------------------------------------------------
+
+With Destructuring:
+
+const user = {
+    name: "Manvi",
+    age: 20
+};
+
+const { name, age } = user;
+
+console.log(name);
+console.log(age);
+
+Output:
+
+Manvi
+20
+
+--------------------------------------------------
+
+Rename Variables:
+
+const { name: userName } = user;
+
+console.log(userName);
+
+--------------------------------------------------
+5. SPREAD OPERATOR (...)
+--------------------------------------------------
+
+Used to copy or merge objects.
+
+Example:
+
+const user = {
+    name: "Manvi",
+    age: 20
+};
+
+const updatedUser = {
+    ...user,
+    city: "Noida"
+};
+
+console.log(updatedUser);
+
+Output:
+
+{
+  name: "Manvi",
+  age: 20,
+  city: "Noida"
+}
+
+--------------------------------------------------
+
+Copy Object:
+
+const copy = { ...user };
+
+--------------------------------------------------
+6. Object.keys()
+--------------------------------------------------
+
+Returns all keys of an object as an array.
+
+Example:
+
+const user = {
+    name: "Manvi",
+    age: 20
+};
+
+console.log(Object.keys(user));
+
+Output:
+
+["name", "age"]
+
+--------------------------------------------------
+
+Use Case:
+
+Loop through keys.
+
+Object.keys(user).forEach(key => {
+    console.log(key);
+});
+
+Output:
+
+name
+age
+
+--------------------------------------------------
+7. Object.values()
+--------------------------------------------------
+
+Returns all values of an object as an array.
+
+Example:
+
+const user = {
+    name: "Manvi",
+    age: 20
+};
+
+console.log(Object.values(user));
+
+Output:
+
+["Manvi", 20]
+
+--------------------------------------------------
+
+Use Case:
+
+Get all values from an object.
+
+--------------------------------------------------
+8. Object.entries()
+--------------------------------------------------
+
+Returns key-value pairs as arrays.
+
+Example:
+
+const user = {
+    name: "Manvi",
+    age: 20
+};
+
+console.log(Object.entries(user));
+
+Output:
+
+[
+  ["name", "Manvi"],
+  ["age", 20]
+]
+
+--------------------------------------------------
+
+Loop Through Entries:
+
+Object.entries(user).forEach(([key, value]) => {
+    console.log(key, value);
+});
+
+Output:
+
+name Manvi
+age 20
+
+--------------------------------------------------
+QUICK INTERVIEW DEFINITIONS
+--------------------------------------------------
+
+Object:
+A collection of key-value pairs used to store related data.
+
+Nested Object:
+An object inside another object.
+
+Object Method:
+A function stored inside an object.
+
+Destructuring:
+A way to extract object properties into variables.
+
+Spread Operator (...):
+Used to copy or merge objects.
+
+Object.keys():
+Returns an array of all object keys.
+
+Object.values():
+Returns an array of all object values.
+
+Object.entries():
+Returns an array of key-value pairs.
+
+--------------------------------------------------
+MOST ASKED INTERVIEW QUESTION
+--------------------------------------------------
+
+Difference Between Object.keys(),
+Object.values(), and Object.entries()
+
+Object.keys(obj)
+Returns only keys.
+
+["name", "age"]
+
+Object.values(obj)
+Returns only values.
+
+["Manvi", 20]
+
+Object.entries(obj)
+Returns key-value pairs.
+
+[
+  ["name", "Manvi"],
+  ["age", 20]
+]
+
+Easy Trick:
+
+keys()    → Property Names 🔑
+values()  → Property Values 📦
+entries() → Key + Value Together 🔑📦
