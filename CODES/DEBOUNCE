@@ -1,0 +1,78 @@
+/**
+ * @param {Function} func
+ * @param {number} wait
+ * @return {Function}
+ */
+function debounce(func, wait) {
+  let timerId = null;
+
+  return function (...args) {
+    const context = this;
+
+    clearTimeout(timerId);
+
+    timerId = setTimeout(() => {
+      func.apply(context, args);
+    }, wait);
+  };
+}
+
+Debounce means:
+
+"Keep delaying a function until the user stops doing something for a specified amount of time."
+
+Real-life example
+
+Imagine you're searching on Google.
+
+When you type:
+
+h
+he
+hel
+hell
+hello
+
+Without debounce:
+
+API call for h
+API call for he
+API call for hel
+API call for hell
+API call for hello
+
+That's 5 requests.
+
+With a 500ms debounce:
+
+Every key press resets the timer.
+Only after you stop typing for 500ms is the API called.
+
+Result:
+
+Only 1 request → "hello".
+Visual timeline
+Type 'h'      [start 500ms timer]
+Type 'he'     [reset timer]
+Type 'hel'    [reset timer]
+Type 'hell'   [reset timer]
+Type 'hello'  [reset timer]
+
+(stop typing)
+
+500ms later ---> Function executes once
+Simple definition for interviews
+
+Debouncing is a technique that delays function execution until a certain amount of time has passed since the last event occurred.
+
+Common uses
+Search bars
+Auto-save forms
+Window resize events
+Button click spam prevention
+API request optimization
+One-line memory trick
+
+Throttle: Execute every X milliseconds.
+
+Debounce: Execute only after activity stops for X milliseconds.
